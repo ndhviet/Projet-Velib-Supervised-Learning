@@ -34,6 +34,7 @@ website:
     right:
       - icon: github
         href: https://github.com/ndhviet/Projet-Velib-Supervised-Learning
+        target: _blank
       - text: "Viet"
         icon: person-circle
         menu:
