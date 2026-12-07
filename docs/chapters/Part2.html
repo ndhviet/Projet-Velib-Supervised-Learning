@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.9.38">
@@ -7,7 +7,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="NGUYEN Duc Hoang Viet &amp; Sun Zhenxuan">
-<meta name="dcterms.date" content="2026-10-27">
 
 <title>Partie 2 Qualité et préparation des données – Projet Velib Supervised Learning</title>
 <style>
@@ -80,7 +79,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-ca8a8daf5d9b3ce5e0e2f08038bc2ce5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-255d37426043b1611b78d01a1c8da6f6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -95,17 +94,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
-    "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
@@ -125,15 +124,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
-    <img src="../assets/favicon-velib.svg" alt="Logo vélo" class="navbar-logo light-content">
-    <img src="../assets/favicon-velib.svg" alt="Logo vélo" class="navbar-logo dark-content">
+    <img src="../assets/favicon-velib.svg" alt="Logo Vélib" class="navbar-logo light-content">
+    <img src="../assets/favicon-velib.svg" alt="Logo Vélib" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Projet Velib Supervised Learning</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -165,7 +164,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/ndhviet/Projet-Velib-Supervised-Learning" target="_blank"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/ndhviet/Projet-Velib-Supervised-Learning" target="_blank"> <i class="bi bi-github" role="img" aria-label="GitHub du projet">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -177,17 +176,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </a>
     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-viet">    
         <li>
-    <a class="dropdown-item" href="https://github.com/ndhviet" rel="noopener noreferrer" target="_blank"><i class="bi bi-github" role="img">
+    <a class="dropdown-item" href="https://github.com/ndhviet" target="_blank"><i class="bi bi-github" role="img">
 </i> 
  <span class="dropdown-text">GitHub</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://ndhviet.github.io/" rel="noopener noreferrer" target="_blank"><i class="bi bi-globe" role="img">
+    <a class="dropdown-item" href="https://ndhviet.github.io/" target="_blank"><i class="bi bi-globe" role="img">
 </i> 
  <span class="dropdown-text">Portfolio</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://www.linkedin.com/in/hoang-viet1810/" rel="noopener noreferrer" target="_blank"><i class="bi bi-linkedin" role="img">
+    <a class="dropdown-item" href="https://www.linkedin.com/in/hoang-viet1810/" target="_blank"><i class="bi bi-linkedin" role="img">
 </i> 
  <span class="dropdown-text">LinkedIn</span></a>
   </li>  
@@ -201,12 +200,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </a>
     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-sun">    
         <li>
-    <a class="dropdown-item" href="https://github.com/Zhenxua" rel="noopener noreferrer" target="_blank"><i class="bi bi-github" role="img">
+    <a class="dropdown-item" href="https://github.com/Zhenxua" target="_blank"><i class="bi bi-github" role="img">
 </i> 
  <span class="dropdown-text">GitHub</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://www.linkedin.com/in/zhenxuan-sun-576607327/" rel="noopener noreferrer" target="_blank"><i class="bi bi-linkedin" role="img">
+    <a class="dropdown-item" href="https://www.linkedin.com/in/zhenxuan-sun-576607327/" target="_blank"><i class="bi bi-linkedin" role="img">
 </i> 
  <span class="dropdown-text">LinkedIn</span></a>
   </li>  
@@ -383,7 +382,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">October 27, 2026</p>
+      <p class="date">27/10/2026</p>
     </div>
   </div>
   
@@ -398,7 +397,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="extraction-et-vérification-des-données" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Extraction et vérification des données</h1>
 <p>Les données sont téléchargées depuis <code>docs.ambroise.cloud</code> ; leur empreinte MD5 est vérifiée à chaque chargement (le calcul s’arrête si elle ne correspond pas).</p>
-<div id="9ef46b78" class="cell" data-execution_count="2">
+<div id="b87c7a49" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-stdout">
 <pre><code>File already downloaded: data/velib-2026-10-08.csv.gz
 -------------------------------------------------
@@ -501,19 +500,19 @@ MD5 OK!</code></pre>
 <h1 data-number="2"><span class="header-section-number">2</span> Résumé des données</h1>
 <section id="aperçu-des-données" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="aperçu-des-données"><span class="header-section-number">2.1</span> Aperçu des données</h2>
-<div id="d3b0178a" class="cell" data-execution_count="3">
+<div id="45518f0f" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Nombre de lignes :"</span>, raw.shape[<span class="dv">0</span>])</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Nombre de colonnes :"</span>, raw.shape[<span class="dv">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Nombre de colonnes :"</span>, raw.shape[<span class="dv">1</span>])</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Nombre de lignes : 329680
 Nombre de colonnes : 16</code></pre>
 </div>
 </div>
-<div id="f9871c0e" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>raw.info()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="bbf092e7" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>raw.info()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>&lt;class 'pandas.DataFrame'&gt;
 RangeIndex: 329680 entries, 0 to 329679
@@ -540,8 +539,8 @@ dtypes: datetime64[us, UTC](2), float64(3), int64(9), str(2)
 memory usage: 40.2 MB</code></pre>
 </div>
 </div>
-<div id="4f2fae35" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>coverage(raw)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="fb6543a5" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>coverage(raw)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
 <pre><code>rows                                              329680
 stations                                              80
@@ -560,10 +559,10 @@ dtype: object</code></pre>
 <p>Avant toute analyse, on vérifie la qualité du jeu de données : présence de doublons et de valeurs manquantes.</p>
 <section id="lignes-dupliquées" class="level3" data-number="2.2.1">
 <h3 data-number="2.2.1" class="anchored" data-anchor-id="lignes-dupliquées"><span class="header-section-number">2.2.1</span> Lignes dupliquées</h3>
-<div id="ef1a95ab" class="cell" data-execution_count="6">
+<div id="e685f32a" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Nombre de lignes dupliquées :"</span>, raw.duplicated().<span class="bu">sum</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Nombre de lignes dupliquées :"</span>, raw.duplicated().<span class="bu">sum</span>())</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Nombre de lignes dupliquées : 0</code></pre>
@@ -572,11 +571,11 @@ dtype: object</code></pre>
 </section>
 <section id="valeurs-manquantes" class="level3" data-number="2.2.2">
 <h3 data-number="2.2.2" class="anchored" data-anchor-id="valeurs-manquantes"><span class="header-section-number">2.2.2</span> Valeurs manquantes</h3>
-<div id="b127f164" class="cell" data-execution_count="7">
+<div id="e7e353f5" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>na <span class="op">=</span> raw.isna().<span class="bu">sum</span>()</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>na[na <span class="op">&gt;</span> <span class="dv">0</span>].to_frame(<span class="st">"manquantes"</span>).assign(part<span class="op">=</span><span class="kw">lambda</span> d: (d[<span class="st">"manquantes"</span>] <span class="op">/</span> <span class="bu">len</span>(raw)).<span class="bu">round</span>(<span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>na[na <span class="op">&gt;</span> <span class="dv">0</span>].to_frame(<span class="st">"manquantes"</span>).assign(part<span class="op">=</span><span class="kw">lambda</span> d: (d[<span class="st">"manquantes"</span>] <span class="op">/</span> <span class="bu">len</span>(raw)).<span class="bu">round</span>(<span class="dv">4</span>))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display" data-execution_count="7">
 <div>
@@ -605,7 +604,7 @@ dtype: object</code></pre>
 <p>Seule la colonne <code>capacity</code> contient des valeurs manquantes (1 920 lignes, soit environ 0,6 % des données). Toutes les autres colonnes sont complètes.</p>
 <section id="où-manque-la-capacité" class="level4" data-number="2.2.2.1">
 <h4 data-number="2.2.2.1" class="anchored" data-anchor-id="où-manque-la-capacité"><span class="header-section-number">2.2.2.1</span> Où manque la capacité ?</h4>
-<div id="139d590c" class="cell" data-execution_count="8">
+<div id="42eb9850" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>missing_capacity <span class="op">=</span> raw[raw[<span class="st">"capacity"</span>].isna()]</span>
@@ -613,7 +612,7 @@ dtype: object</code></pre>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Observations par station :"</span>, missing_capacity[<span class="st">"station_code"</span>].value_counts().unique())</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> missing_capacity.groupby(<span class="st">"collected_at_utc"</span>)[<span class="st">"station_code"</span>].nunique()</span>
 <span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Nombre de stations concernées, par horodatage :"</span>)</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(g.value_counts())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(g.value_counts())</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Stations concernées : 80
@@ -632,9 +631,9 @@ Name: count, dtype: int64</code></pre>
 </section>
 <section id="sec-coherence" class="level3" data-number="2.2.3">
 <h3 data-number="2.2.3" class="anchored" data-anchor-id="sec-coherence"><span class="header-section-number">2.2.3</span> Cohérence interne et statut des stations</h3>
-<div id="bfa4493f" class="cell" data-execution_count="9">
+<div id="8b25cbe2" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>Q <span class="op">=</span> qualite(raw)</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>Q[<span class="st">"coherence"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>Q[<span class="st">"coherence"</span>]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="9">
 <pre><code>bikes != mécaniques + électriques         0
 vélos + bornettes &gt; capacité           2256
@@ -653,12 +652,12 @@ dtype: int64</code></pre>
 </ul>
 <section id="stations-quasi-figées-et-incohérences-de-capacité" class="level4" data-number="2.2.3.1">
 <h4 data-number="2.2.3.1" class="anchored" data-anchor-id="stations-quasi-figées-et-incohérences-de-capacité"><span class="header-section-number">2.2.3.1</span> Stations quasi figées et incohérences de capacité</h4>
-<div id="bc3251d0" class="cell" data-execution_count="10">
+<div id="5212a028" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>S_ <span class="op">=</span> Q[<span class="st">"static_stations"</span>]</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>top <span class="op">=</span> S_.nlargest(<span class="dv">5</span>, <span class="st">"unchanged_share"</span>).index.union(S_.nlargest(<span class="dv">5</span>, <span class="st">"over_capacity_rows"</span>).index)</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>S_.loc[top].sort_values(<span class="st">"unchanged_share"</span>, ascending<span class="op">=</span><span class="va">False</span>).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>S_.loc[top].sort_values(<span class="st">"unchanged_share"</span>, ascending<span class="op">=</span><span class="va">False</span>).<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display" data-execution_count="10">
 <div>
@@ -728,7 +727,7 @@ dtype: int64</code></pre>
 </section>
 <section id="statut-des-stations" class="level4" data-number="2.2.3.2">
 <h4 data-number="2.2.3.2" class="anchored" data-anchor-id="statut-des-stations"><span class="header-section-number">2.2.3.2</span> Statut des stations</h4>
-<div id="f972156d" class="cell" data-execution_count="11">
+<div id="26451ba7" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>closed <span class="op">=</span> raw[<span class="st">"is_renting"</span>] <span class="op">==</span> <span class="dv">0</span></span>
@@ -736,7 +735,7 @@ dtype: int64</code></pre>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>()</span>
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Lignes hors service : </span><span class="sc">{</span>closed<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span>closed<span class="sc">.</span>mean()<span class="sc">:.2%}</span><span class="ss">)"</span>)</span>
 <span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"is_renting == 0 et is_returning == 0 sur les mêmes lignes :"</span>,</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>      (closed <span class="op">==</span> (raw[<span class="st">"is_returning"</span>] <span class="op">==</span> <span class="dv">0</span>)).<span class="bu">all</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>      (closed <span class="op">==</span> (raw[<span class="st">"is_returning"</span>] <span class="op">==</span> <span class="dv">0</span>)).<span class="bu">all</span>())</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>   is_installed  is_renting  is_returning
@@ -754,8 +753,8 @@ is_renting == 0 et is_returning == 0 sur les mêmes lignes : True</code></pre>
 <h3 data-number="2.2.4" class="anchored" data-anchor-id="sec-collecte"><span class="header-section-number">2.2.4</span> Fiabilité de la collecte</h3>
 <section id="interruptions-de-collecte" class="level4" data-number="2.2.4.1">
 <h4 data-number="2.2.4.1" class="anchored" data-anchor-id="interruptions-de-collecte"><span class="header-section-number">2.2.4.1</span> Interruptions de collecte</h4>
-<div id="5052b205" class="cell" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>Q[<span class="st">"gaps"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="a25df9a1" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>Q[<span class="st">"gaps"</span>]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="12">
 <div>
 
@@ -839,11 +838,11 @@ is_renting == 0 et is_returning == 0 sur les mêmes lignes : True</code></pre>
 </section>
 <section id="relevés-incomplets" class="level4" data-number="2.2.4.2">
 <h4 data-number="2.2.4.2" class="anchored" data-anchor-id="relevés-incomplets"><span class="header-section-number">2.2.4.2</span> Relevés incomplets</h4>
-<div id="0953c962" class="cell" data-execution_count="13">
+<div id="0c4e32af" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>Q[<span class="st">'n_incomplets'</span>]<span class="sc">}</span><span class="ss"> relevés incomplets ; ensembles de stations disjoints et couvrant les 80 stations : </span><span class="sc">{</span>Q[<span class="st">'complementaires'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>Q[<span class="st">"ensembles_incomplets"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>Q[<span class="st">"ensembles_incomplets"</span>]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>36 relevés incomplets ; ensembles de stations disjoints et couvrant les 80 stations : True</code></pre>
@@ -883,8 +882,8 @@ is_renting == 0 et is_returning == 0 sur les mêmes lignes : True</code></pre>
 </section>
 <section id="stations-fermées-is_renting-0" class="level4" data-number="2.2.4.3">
 <h4 data-number="2.2.4.3" class="anchored" data-anchor-id="stations-fermées-is_renting-0"><span class="header-section-number">2.2.4.3</span> Stations fermées (<code>is_renting = 0</code>)</h4>
-<div id="22a3cbd5" class="cell" data-execution_count="14">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>Q[<span class="st">"fermetures"</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="c15a97a9" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>Q[<span class="st">"fermetures"</span>]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="14">
 <div>
 
@@ -982,13 +981,13 @@ is_renting == 0 et is_returning == 0 sur les mêmes lignes : True</code></pre>
 </section>
 <section id="fiabilité-de-source_updated_at" class="level4" data-number="2.2.4.4">
 <h4 data-number="2.2.4.4" class="anchored" data-anchor-id="fiabilité-de-source_updated_at"><span class="header-section-number">2.2.4.4</span> Fiabilité de <code>source_updated_at</code></h4>
-<div id="ce319726" class="cell" data-execution_count="15">
+<div id="abfccece" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"collected_at_utc - source_updated_at (minutes):"</span>)</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>display(Q[<span class="st">"retard_source"</span>].<span class="bu">round</span>(<span class="dv">1</span>).to_frame(<span class="st">"minutes"</span>).T)</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"rows whose source timestamp did not change while the bike count did:"</span>,</span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>      Q[<span class="st">"source_figee_mais_velos_changent"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>      Q[<span class="st">"source_figee_mais_velos_changent"</span>])</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>collected_at_utc - source_updated_at (minutes):</code></pre>
@@ -1044,7 +1043,7 @@ is_renting == 0 et is_returning == 0 sur les mêmes lignes : True</code></pre>
 </section>
 <section id="grille-régulière-cible-et-population" class="level1" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> Grille régulière, cible et population</h1>
-<div id="88f75888" class="cell" data-execution_count="16">
+<div id="78066322" class="cell" data-execution_count="16">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>HORIZONS <span class="op">=</span> (<span class="dv">30</span>, <span class="dv">60</span>)</span>
@@ -1055,7 +1054,7 @@ is_renting == 0 et is_returning == 0 sur les mêmes lignes : True</code></pre>
 <span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> h <span class="kw">in</span> HORIZONS:</span>
 <span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"horizon </span><span class="sc">{</span>h<span class="sc">}</span><span class="ss"> min"</span>)</span>
 <span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>    display(population_table(S[h][<span class="st">"reason"</span>], h))</span>
-<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>Lignes brutes écartées car hors grille de 15 minutes : 80
@@ -1210,7 +1209,7 @@ horizon 60 min</code></pre>
 </div>
 <section id="distribution-de-la-cible" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="distribution-de-la-cible"><span class="header-section-number">3.1</span> Distribution de la cible</h2>
-<div id="c9e9c86c" class="cell" data-execution_count="17">
+<div id="241fea3f" class="cell" data-execution_count="17">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>tr <span class="op">=</span> S[<span class="dv">30</span>][<span class="st">"train"</span>]</span>
@@ -1224,7 +1223,7 @@ horizon 60 min</code></pre>
 <span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>trval <span class="op">=</span> pd.concat([S[<span class="dv">30</span>][<span class="st">"train"</span>], S[<span class="dv">30</span>][<span class="st">"val"</span>]])</span>
 <span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>week <span class="op">=</span> trval[<span class="st">"t"</span>].dt.tz_convert(TZ).dt.isocalendar().week.to_numpy()</span>
-<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>trval.groupby(week)[<span class="st">"y"</span>].mean().rename(<span class="st">"taux de positifs par semaine ISO (train + val)"</span>).to_frame().T.<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>trval.groupby(week)[<span class="st">"y"</span>].mean().rename(<span class="st">"taux de positifs par semaine ISO (train + val)"</span>).to_frame().T.<span class="bu">round</span>(<span class="dv">3</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -1383,12 +1382,12 @@ horizon 60 min</code></pre>
 </section>
 <section id="découpage-chronologique" class="level2" data-number="3.2">
 <h2 data-number="3.2" class="anchored" data-anchor-id="découpage-chronologique"><span class="header-section-number">3.2</span> Découpage chronologique</h2>
-<div id="eb4cbaaa" class="cell" data-execution_count="18">
+<div id="ae3e4dd0" class="cell" data-execution_count="18">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> h <span class="kw">in</span> HORIZONS:</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"horizon </span><span class="sc">{</span>h<span class="sc">}</span><span class="ss"> min"</span>)</span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>    display(split_summary(S[h]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>    display(split_summary(S[h]))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>horizon 30 min</code></pre>
@@ -1482,8 +1481,8 @@ horizon 60 min</code></pre>
 </section>
 <section id="variables" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="variables"><span class="header-section-number">3.3</span> Variables</h2>
-<div id="1474542f" class="cell" data-execution_count="19">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>pd.Series({g: <span class="st">", "</span>.join(f) <span class="cf">for</span> g, f <span class="kw">in</span> FEATURE_GROUPS.items()}, name<span class="op">=</span><span class="st">"variables"</span>).to_frame()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="22125360" class="cell" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>pd.Series({g: <span class="st">", "</span>.join(f) <span class="cf">for</span> g, f <span class="kw">in</span> FEATURE_GROUPS.items()}, name<span class="op">=</span><span class="st">"variables"</span>).to_frame()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="19">
 <div>
 
@@ -1518,14 +1517,14 @@ horizon 60 min</code></pre>
 </div>
 </div>
 </div>
-<div id="4fc52df9" class="cell" data-execution_count="20">
+<div id="f26056b4" class="cell" data-execution_count="20">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>FEATS <span class="op">=</span> S[<span class="dv">30</span>][<span class="st">"FEATS"</span>]</span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>display(tr[FEATS].isna().mean().rename(<span class="st">"part de valeurs manquantes (train)"</span>).to_frame().T.<span class="bu">round</span>(<span class="dv">3</span>))</span>
 <span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>display(tr.groupby(pd.cut(tr[<span class="st">"N"</span>], [<span class="op">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">100</span>]), observed<span class="op">=</span><span class="va">True</span>)[<span class="st">"y"</span>].mean()</span>
-<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>          .rename(<span class="st">"P(y = 1 | vélos maintenant), train"</span>).to_frame().T.<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>          .rename(<span class="st">"P(y = 1 | vélos maintenant), train"</span>).to_frame().T.<span class="bu">round</span>(<span class="dv">3</span>))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -1615,7 +1614,7 @@ horizon 60 min</code></pre>
 </section>
 </section>
 
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Retour au sommet</a></main> <!-- /main -->
 <div style="text-align:center; font-size:0.85em; color:#888; padding:25px;">
   <strong>© 2026 NGUYEN Duc Hoang Viet &amp; Sun Zhenxuan — Tous droits réservés.</strong><br>
   <strong> Projet Velib Surpervised Learning - Université Paris-Saclay </strong><br>
@@ -1646,12 +1645,12 @@ horizon 60 min</code></pre>
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "Copié");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "Copié");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -1708,6 +1707,11 @@ horizon 60 min</code></pre>
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {

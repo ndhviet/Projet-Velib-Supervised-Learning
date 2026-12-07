@@ -311,3 +311,791 @@ html {
     flex-grow: 1;
     justify-content: flex-end;
 }
+
+
+/* ==========================================
+   HOMEPAGE — HERO SECTION
+   ========================================== */
+
+.velib-home {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.project-hero {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: center;
+  gap: 40px;
+  margin: 25px auto 24px;
+  padding: 48px;
+  background: linear-gradient(
+    135deg,
+    #F0FDF4 0%,
+    #ECFDF5 50%,
+    #DCFCE7 100%
+  );
+  border: 1px solid #BBF7D0;
+  border-radius: 20px;
+}
+
+.hero-content,
+.hero-visual {
+  min-width: 0;
+}
+
+.hero-eyebrow {
+  color: var(--brand-link);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.hero-title {
+  color: var(--brand-dark);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+  margin: 0 0 20px;
+  padding: 0;
+  border: none;
+}
+
+.hero-description {
+  color: #475569;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.hero-authors {
+  color: #1F2937;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.hero-university {
+  color: #64748B;
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+.hero-date {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #64748B;
+  font-size: 0.8rem;
+  margin-top: 10px;
+}
+
+.hero-visual svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-visual-caption {
+  text-align: center;
+  color: var(--brand-link);
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+/* ==========================================
+   HOMEPAGE — ACTION BUTTONS
+   ========================================== */
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border: 1px solid var(--brand-dark);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: all 0.2s ease;
+}
+
+.hero-btn-primary {
+  background: var(--brand-dark);
+  color: #FFFFFF !important;
+}
+
+.hero-btn-primary:hover {
+  background: var(--brand-link);
+  border-color: var(--brand-link);
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+}
+
+.hero-btn-outline {
+  background: transparent;
+  color: var(--brand-dark) !important;
+}
+
+.hero-btn-outline:hover {
+  background: #DCFCE7;
+  color: var(--brand-dark) !important;
+  transform: translateY(-2px);
+}
+
+.hero-btn:focus-visible {
+  outline: 3px solid var(--brand-link);
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   HOMEPAGE — KEY FIGURES
+   ========================================== */
+
+.project-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 auto 50px;
+  padding: 28px 16px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 12px;
+}
+
+.stat-item:not(:last-child) {
+  border-right: 1px solid #E2E8F0;
+}
+
+.stat-item i {
+  color: var(--brand-link);
+  font-size: 1.5rem;
+}
+
+.stat-number {
+  color: var(--brand-dark);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin: 8px 0 4px;
+}
+
+.stat-label {
+  color: #64748B;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* ==========================================
+   HOMEPAGE — RESEARCH QUESTION
+   ========================================== */
+
+.research-question {
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  border-left: 4px solid var(--brand);
+  border-radius: 10px;
+  padding: 24px;
+  margin: 24px 0;
+  color: #334155;
+  overflow-x: auto;
+}
+
+.research-question strong {
+  color: var(--brand-dark);
+}
+
+/* ==========================================
+   HOMEPAGE — PROJECT CARDS
+   ========================================== */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 28px auto 50px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-width: 0;
+  padding: 25px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  text-decoration: none !important;
+  color: inherit;
+  box-shadow: 0 2px 6px rgba(20, 83, 45, 0.03);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  border-color: #86EFAC;
+  box-shadow: 0 10px 28px rgba(20, 83, 45, 0.10);
+  text-decoration: none !important;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.project-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #F0FDF4;
+  color: var(--brand-link);
+  font-size: 1.4rem;
+  transition: all 0.25s ease;
+}
+
+.project-card:hover .project-icon {
+  background: var(--brand-dark);
+  color: #FFFFFF;
+}
+
+.card-number {
+  color: #64748B;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.project-card h3 {
+  color: var(--brand-dark);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 12px;
+  padding: 0;
+  border: none;
+}
+
+.project-card p {
+  color: #64748B;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  color: var(--brand-link);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.card-link i {
+  transition: transform 0.25s ease;
+}
+
+.project-card:hover .card-link i {
+  transform: translateX(5px);
+}
+
+.project-card:focus-visible {
+  outline: 3px solid var(--brand-link);
+  outline-offset: 3px;
+}
+
+#structure-du-projet {
+  scroll-margin-top: 100px;
+}
+
+/* ==========================================
+   HOMEPAGE — DASHBOARD
+   ========================================== */
+
+.dashboard-card {
+  padding: 28px;
+  margin: 25px auto 50px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(20, 83, 45, 0.04);
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.dashboard-header h3 {
+  color: var(--brand-dark);
+  font-size: 1.2rem;
+  margin: 0 0 8px;
+  border: none;
+}
+
+.dashboard-header p {
+  color: #64748B;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.dashboard-preview {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.dashboard-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.4s ease;
+}
+
+.dashboard-preview:hover img {
+  transform: scale(1.025);
+}
+
+/* ==========================================
+   HOMEPAGE — RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 992px) {
+
+  .project-hero {
+    grid-template-columns: 1fr;
+    padding: 36px;
+    gap: 24px;
+  }
+
+  .hero-visual {
+    max-width: 350px;
+    margin: 0 auto;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 576px) {
+
+  .project-hero {
+    padding: 24px;
+    margin-top: 15px;
+    border-radius: 14px;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+    letter-spacing: -0.8px;
+  }
+
+  .hero-description {
+    font-size: 1rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-btn {
+    width: 100%;
+  }
+
+  .project-stats {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  .stat-item {
+    padding: 20px;
+  }
+
+  .stat-item:not(:last-child) {
+    border-right: none;
+    border-bottom: 1px solid #E2E8F0;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card {
+    padding: 22px;
+  }
+
+  .dashboard-card {
+    padding: 20px;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+  }
+
+  .research-question {
+    padding: 16px;
+  }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .project-card,
+  .hero-btn,
+  .project-icon,
+  .card-link i,
+  .dashboard-preview img {
+    transition: none;
+    transform: none !important;
+  }
+
+}
+
+/* ==========================================
+   HOMEPAGE — ULTRA COMPACT PROJECT CARDS
+   ========================================== */
+
+.project-grid.compact-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0 24px;
+}
+
+.compact-grid .project-card {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start;
+  gap: 10px;
+
+  padding: 12px !important;
+  min-height: 65px !important;
+  height: auto !important;
+
+  border: 1px solid #E2E8F0;
+  border-radius: 9px;
+  background: #FFFFFF;
+  box-shadow: none;
+}
+
+/* Icon */
+
+.compact-grid .project-icon {
+  width: 34px !important;
+  height: 34px !important;
+  font-size: 1rem !important;
+  border-radius: 7px;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+/* Content */
+
+.compact-grid .project-card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.compact-grid .project-card h3 {
+  font-size: 0.85rem !important;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 3px !important;
+  padding: 0 !important;
+}
+
+.compact-grid .project-card p {
+  font-size: 0.72rem !important;
+  line-height: 1.4;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #64748B;
+}
+
+/* Arrow */
+
+.compact-grid .card-arrow {
+  font-size: 0.75rem;
+  color: var(--brand-link);
+  margin: 0;
+  flex-shrink: 0;
+}
+
+/* Hover */
+
+.compact-grid .project-card:hover {
+  background: #F0FDF4;
+  border-color: #86EFAC;
+  transform: translateY(-2px);
+  box-shadow: 0 3px 10px rgba(20, 83, 45, 0.08);
+}
+
+/* Responsive */
+
+@media (max-width: 992px) {
+  .project-grid.compact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 576px) {
+  .project-grid.compact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.research-question {
+  padding: 14px 20px;
+  margin: 16px 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.research-question p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================
+   HOMEPAGE — COMPACT PROJECT SUMMARY
+   ========================================== */
+
+.grid .research-question {
+  height: 100%;
+  box-sizing: border-box;
+  margin: 0 !important;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.grid .research-question p:last-child {
+  margin-bottom: 0;
+}
+
+.project-summary {
+  background: #FFFFFF;
+}
+
+.project-summary .summary-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid #E2E8F0;
+}
+
+.project-summary .summary-item i {
+  color: #15803D;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.project-summary .summary-item strong {
+  display: block;
+  color: #14532D;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.project-summary .summary-item span {
+  display: block;
+  color: #64748B;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+/* ==========================================
+   RESEARCH QUESTION — TYPOGRAPHY
+   ========================================== */
+
+.grid .research-question {
+  font-size: 1.05rem !important;
+  line-height: 1.7;
+}
+
+/* Research question title */
+
+.research-question p:first-child strong {
+  font-size: 1.25rem !important;
+  font-weight: 700;
+  color: #14532D;
+}
+
+/* Mathematical formula */
+
+.research-question .math.display {
+  font-size: 1.15em !important;
+}
+
+/* ==========================================
+   FEATURED REPORT CARD — SOFT GREEN
+   ========================================== */
+
+.compact-grid .project-card.report-card {
+  background: #ECFDF5 !important;
+  border: 1px solid #86EFAC !important;
+  color: #14532D !important;
+}
+
+/* PDF icon */
+
+.report-card .project-icon {
+  background: #DCFCE7 !important;
+  color: #15803D !important;
+}
+
+/* Title */
+
+.compact-grid .report-card h3 {
+  color: #14532D !important;
+  font-weight: 700;
+}
+
+/* Description */
+
+.compact-grid .report-card p {
+  color: #166534 !important;
+}
+
+/* External link icon */
+
+.report-card .card-arrow {
+  color: #15803D !important;
+}
+
+/* Hover effect */
+
+.compact-grid .project-card.report-card:hover {
+  background: #DCFCE7 !important;
+  border-color: #22C55E !important;
+  transform: translateY(-2px);
+  box-shadow: 0 3px 10px rgba(20, 83, 45, 0.08);
+  text-decoration: none;
+}
+
+/* ==========================================
+   HOMEPAGE — TITLE BLOCK METADATA
+   ========================================== */
+
+body:has(.compact-grid) .quarto-title-meta {
+  display: grid !important;
+  grid-template-columns: 2fr 1fr 1fr !important;
+  align-items: start !important;
+  column-gap: 24px;
+}
+
+/* University */
+
+body:has(.compact-grid) .quarto-title-meta::after {
+  content: "UNIVERSITY\A Université Paris-Saclay";
+  display: block;
+  white-space: pre-line;
+
+  grid-column: 3;
+  grid-row: 1;
+
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #1F2937;
+
+  padding-top: 10px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+  body:has(.compact-grid) .quarto-title-meta {
+    grid-template-columns: 1fr !important;
+    row-gap: 12px;
+  }
+
+  body:has(.compact-grid) .quarto-title-meta::after {
+    grid-column: 1;
+    grid-row: auto;
+    padding-top: 0;
+  }
+}
+
+/* ==========================================
+   BACK TO TOP BUTTON
+   ========================================== */
+
+#quarto-back-to-top {
+  position: fixed !important;
+
+  bottom: 24px !important;
+  right: 24px !important;
+  left: auto !important;
+
+  transform: none !important;
+
+  background-color: #14532D !important;
+  color: #FFFFFF !important;
+  border: 1px solid #14532D !important;
+
+  border-radius: 8px;
+  padding: 10px 16px;
+
+  font-size: 0.85rem;
+  font-weight: 500;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+  z-index: 1000;
+
+  transition: background-color 0.2s ease;
+}
+
+#quarto-back-to-top:hover {
+  background-color: #166534 !important;
+  color: #FFFFFF !important;
+}
+
+#quarto-back-to-top {
+  width: 44px;
+  height: 44px;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  font-size: 0 !important;
+  text-align: center;
+  line-height: 42px;
+}
+
+#quarto-back-to-top i {
+  font-size: 20px !important;
+  margin: 0 !important;
+}

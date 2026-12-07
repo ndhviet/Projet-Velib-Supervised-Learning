@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.9.38">
@@ -8,7 +8,7 @@
 
 <meta name="author" content="NGUYEN Duc Hoang Viet &amp; Sun Zhenxuan">
 
-<title>Bienvenue sur le projet Velib Surpervised Learning – Projet Velib Supervised Learning</title>
+<title>Projet Velib Supervised Learning</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -44,7 +44,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-ca8a8daf5d9b3ce5e0e2f08038bc2ce5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-255d37426043b1611b78d01a1c8da6f6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -59,17 +59,17 @@ ul.task-list li input[type="checkbox"] {
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
-    "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
@@ -115,15 +115,15 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./assets/favicon-velib.svg" alt="Logo vélo" class="navbar-logo light-content">
-    <img src="./assets/favicon-velib.svg" alt="Logo vélo" class="navbar-logo dark-content">
+    <img src="./assets/favicon-velib.svg" alt="Logo Vélib" class="navbar-logo light-content">
+    <img src="./assets/favicon-velib.svg" alt="Logo Vélib" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Projet Velib Supervised Learning</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -155,7 +155,7 @@ window.Quarto = {
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/ndhviet/Projet-Velib-Supervised-Learning" target="_blank"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/ndhviet/Projet-Velib-Supervised-Learning" target="_blank"> <i class="bi bi-github" role="img" aria-label="GitHub du projet">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -167,17 +167,17 @@ window.Quarto = {
     </a>
     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-viet">    
         <li>
-    <a class="dropdown-item" href="https://github.com/ndhviet" rel="noopener noreferrer" target="_blank"><i class="bi bi-github" role="img">
+    <a class="dropdown-item" href="https://github.com/ndhviet" target="_blank"><i class="bi bi-github" role="img">
 </i> 
  <span class="dropdown-text">GitHub</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://ndhviet.github.io/" rel="noopener noreferrer" target="_blank"><i class="bi bi-globe" role="img">
+    <a class="dropdown-item" href="https://ndhviet.github.io/" target="_blank"><i class="bi bi-globe" role="img">
 </i> 
  <span class="dropdown-text">Portfolio</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://www.linkedin.com/in/hoang-viet1810/" rel="noopener noreferrer" target="_blank"><i class="bi bi-linkedin" role="img">
+    <a class="dropdown-item" href="https://www.linkedin.com/in/hoang-viet1810/" target="_blank"><i class="bi bi-linkedin" role="img">
 </i> 
  <span class="dropdown-text">LinkedIn</span></a>
   </li>  
@@ -191,12 +191,12 @@ window.Quarto = {
     </a>
     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-sun">    
         <li>
-    <a class="dropdown-item" href="https://github.com/Zhenxua" rel="noopener noreferrer" target="_blank"><i class="bi bi-github" role="img">
+    <a class="dropdown-item" href="https://github.com/Zhenxua" target="_blank"><i class="bi bi-github" role="img">
 </i> 
  <span class="dropdown-text">GitHub</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://www.linkedin.com/in/zhenxuan-sun-576607327/" rel="noopener noreferrer" target="_blank"><i class="bi bi-linkedin" role="img">
+    <a class="dropdown-item" href="https://www.linkedin.com/in/zhenxuan-sun-576607327/" target="_blank"><i class="bi bi-linkedin" role="img">
 </i> 
  <span class="dropdown-text">LinkedIn</span></a>
   </li>  
@@ -210,21 +210,12 @@ window.Quarto = {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Sur cette page</h2>
-   
-  <ul>
-  <li><a href="#présentation-du-projet" id="toc-présentation-du-projet" class="nav-link active" data-scroll-target="#présentation-du-projet">Présentation du projet</a></li>
-  <li><a href="#liste-des-parties" id="toc-liste-des-parties" class="nav-link" data-scroll-target="#liste-des-parties">Liste des parties</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content column-page" id="quarto-document-content">
 <style>
   /* ===== Loading screen (xanh lá - Vélib) ===== */
   .loading-screen {
@@ -340,12 +331,12 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Bienvenue sur le projet Velib Surpervised Learning</h1>
+<h1 class="title">Projet Velib Supervised Learning</h1>
 </div>
 
 
 
-<div class="quarto-title-meta">
+<div class="quarto-title-meta column-page">
 
     <div>
     <div class="quarto-title-meta-heading">Author</div>
@@ -369,56 +360,204 @@ window.Quarto = {
 </header>
 
 
-<section id="présentation-du-projet" class="level1">
-<h1>Présentation du projet</h1>
-<p>Le système Vélib’ repose sur la disponibilité des vélos dans chaque station : une station vide empêche de prendre un vélo, une station pleine empêche d’en déposer un. L’état actuel ne suffit pas, il faut anticiper.</p>
-<p><strong>Question.</strong> À partir de l’historique de disponibilité, une station aura-t-elle moins de deux vélos dans 30 ou 60 minutes ? Le projet compare des modèles d’apprentissage supervisé pour y répondre, en classification binaire :</p>
+<section id="présentation-du-projet" class="level2">
+<h2 class="anchored" data-anchor-id="présentation-du-projet">Présentation du projet</h2>
+<p>Le système Vélib’ repose sur la disponibilité des vélos dans chaque station : une station vide empêche de prendre un vélo, une station pleine empêche d’en déposer un. L’état actuel ne suffit pas, il faut anticiper. L’étude porte sur 80 stations de Paris et de banlieue.</p>
+<div class="grid">
+<div class="g-col-12 g-col-md-9">
+<div class="research-question">
+<p><strong>Question de recherche</strong></p>
+<p>À partir de l’historique de disponibilité, une station aura-t-elle moins de deux vélos dans 30 ou 60 minutes ? Le projet compare des modèles d’apprentissage supervisé pour y répondre, en classification binaire :</p>
 <p><span class="math display">\[
-Y_{s,t} = \mathbb{1}\{N_{s,t+h} &lt; 2\}, \qquad h \in \{30, 60\} \text{ minutes},
+Y_{s,t} = \mathbb{1}\{N_{s,t+h} &lt; 2\},
+\qquad h \in \{30, 60\} \text{ minutes},
 \]</span></p>
-<p>où <span class="math inline">\(N_{s,t+h}\)</span> est le nombre de vélos de la station <span class="math inline">\(s\)</span> à l’instant <span class="math inline">\(t+h\)</span>. L’étude porte sur 80 stations de Paris et de banlieue.</p>
+<p>où <span class="math inline">\(N_{s,t+h}\)</span> est le nombre de vélos de la station <span class="math inline">\(s\)</span> à l’instant <span class="math inline">\(t+h\)</span>.</p>
+</div>
+</div>
+<div class="g-col-12 g-col-md-3">
+<div class="project-summary" style="border:1px solid #E2E8F0;
+            border-radius:10px;
+            padding:14px;
+            height:100%;
+            box-sizing:border-box;">
+
+  <div style="max-width:130px; margin:0 auto 10px;">
+
+    <svg viewbox="0 0 160 150" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; display:block;" aria-hidden="true">
+
+      <!-- Circular background -->
+      <circle cx="80" cy="75" r="70" fill="#DCFCE7"></circle>
+
+      <!-- Bicycle -->
+      <g transform="translate(0 15)" stroke="#14532D" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+         <circle cx="45" cy="72" r="22"></circle>
+         <circle cx="115" cy="72" r="22"></circle>
+
+         <path d="M45 72 L65 30 L88 72 Z
+              M88 72 L106 30 L115 72
+              M58 30 H72
+              M98 30 H115"></path>
+
+       </g>
+
+      </svg>
+
+  </div>
+
+  <div style="text-align:center;
+              color:#14532D;
+              font-size:0.85rem;
+              font-weight:700;
+              margin-bottom:10px;">
+    Le projet en chiffres
+  </div>
+
+  <div class="summary-item">
+    <i class="bi bi-geo-alt"></i>
+    <div>
+      <strong>80</strong>
+      <span>Stations étudiées</span>
+    </div>
+  </div>
+
+  <div class="summary-item">
+    <i class="bi bi-clock"></i>
+    <div>
+      <strong>30 / 60 min</strong>
+      <span>Horizons de prévision</span>
+    </div>
+  </div>
+
+  <div class="summary-item">
+    <i class="bi bi-bicycle"></i>
+    <div>
+      <strong>&lt; 2 vélos</strong>
+      <span>Seuil de disponibilité</span>
+    </div>
+  </div>
+
+</div>
+</div>
+</div>
 </section>
-<section id="liste-des-parties" class="level1">
-<h1>Liste des parties</h1>
-<ul>
-<li><a href="./chapters/Part1.html">Partie 1 : Exploration visuelle du réseau Vélib</a></li>
-<li><a href="./chapters/Part2.html">Partie 2 : Qualité et préparation des données</a></li>
-<li><a href="./chapters/Part3.html">Partie 3 : Modèles supervisés</a></li>
-<li><a href="./chapters/Part4.html">Partie 4 : Comparaison des modèles</a></li>
-<li><a href="./chapters/Part5.html">Partie 5 : Conclusion</a></li>
-</ul>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<section id="structure-du-projet" class="level2">
+<h2 class="anchored" data-anchor-id="structure-du-projet">Structure du projet</h2>
+<div class="project-grid compact-grid">
+
+  <a href="chapters/Part1.html" class="project-card">
+    <div class="project-icon">
+      <i class="bi bi-map"></i>
+    </div>
+    <div class="project-card-content">
+      <h3 class="anchored">Partie 1: Exploration visuelle</h3>
+      <p>Analyse du réseau Vélib'.</p>
+    </div>
+    <i class="bi bi-chevron-right card-arrow"></i>
+  </a>
+
+  <a href="chapters/Part2.html" class="project-card">
+    <div class="project-icon">
+      <i class="bi bi-database"></i>
+    </div>
+    <div class="project-card-content">
+      <h3 class="anchored">Partie 2: Qualité et préparation</h3>
+      <p>Nettoyage et préparation des données.</p>
+    </div>
+    <i class="bi bi-chevron-right card-arrow"></i>
+  </a>
+
+  <a href="chapters/Part3.html" class="project-card">
+    <div class="project-icon">
+      <i class="bi bi-diagram-3"></i>
+    </div>
+    <div class="project-card-content">
+      <h3 class="anchored">Partie 3: Modèles supervisés</h3>
+      <p>Apprentissage et classification binaire.</p>
+    </div>
+    <i class="bi bi-chevron-right card-arrow"></i>
+  </a>
+
+  <a href="chapters/Part4.html" class="project-card">
+    <div class="project-icon">
+      <i class="bi bi-bar-chart-line"></i>
+    </div>
+    <div class="project-card-content">
+      <h3 class="anchored">Partie 4: Comparaison des modèles</h3>
+      <p>Évaluation des performances.</p>
+    </div>
+    <i class="bi bi-chevron-right card-arrow"></i>
+  </a>
+
+  <a href="chapters/Part5.html" class="project-card">
+    <div class="project-icon">
+      <i class="bi bi-clipboard-check"></i>
+    </div>
+    <div class="project-card-content">
+      <h3 class="anchored">Partie 5: Conclusion</h3>
+      <p>Synthèse, limites et perspectives.</p>
+    </div>
+    <i class="bi bi-chevron-right card-arrow"></i>
+  </a>
+
+  <a href="rapport/Rapport.pdf" target="_blank" rel="noopener noreferrer" class="project-card report-card">
+
+  <div class="project-icon">
+    <i class="bi bi-file-earmark-pdf"></i>
+  </div>
+
+  <div class="project-card-content">
+    <h3 class="anchored">Rapport complet (PDF)</h3>
+    <p>Consulter le rapport du projet.</p>
+  </div>
+
+  <i class="bi bi-box-arrow-up-right card-arrow"></i>
+
+</a>
+
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Consulter le rapport complet
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Vous pouvez consulter le rapport détaillé du projet (format PDF) en cliquant sur le lien ci-dessous :</p>
-<p><a href="rapport/Rapport.pdf" target="_blank" style="font-weight: bold; text-decoration: underline;"> Ouvrir le rapport PDF </a></p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Consulter le dashboard
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><a href="rapport/dashboard_velib.html" target="_blank"> <img src="rapport/darshboard_velib.png" alt="Dashboard du projet" style="max-width:100%; height:auto; border-radius:8px;"> </a></p>
-</div>
+</section>
+<section id="dashboard-interactif" class="level2">
+<h2 class="anchored" data-anchor-id="dashboard-interactif">Dashboard interactif</h2>
+<div class="dashboard-card">
+
+  <div class="dashboard-header">
+
+    <div class="project-icon">
+      <i class="bi bi-speedometer2"></i>
+    </div>
+
+    <div>
+      <h3 class="anchored">Explorer le réseau Vélib'</h3>
+      <p>
+        Découvrez les données et les visualisations
+        à travers le dashboard interactif du projet.
+      </p>
+    </div>
+
+  </div>
+  
+  <a href="rapport/dashboard_velib.html" target="_blank" rel="noopener noreferrer" class="dashboard-preview">
+
+    <img src="rapport/darshboard_velib.png" alt="Aperçu du dashboard interactif Vélib'" loading="lazy">
+
+  </a>
+
+  <a href="rapport/dashboard_velib.html" target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn-primary">
+
+    <i class="bi bi-speedometer2"></i>
+    Ouvrir le dashboard
+    <i class="bi bi-box-arrow-up-right"></i>
+
+  </a>
+
 </div>
 
 
 </section>
 
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Retour au sommet</a></main> <!-- /main -->
 <div style="text-align:center; font-size:0.85em; color:#888; padding:25px;">
   <strong>© 2026 NGUYEN Duc Hoang Viet &amp; Sun Zhenxuan — Tous droits réservés.</strong><br>
   <strong> Projet Velib Surpervised Learning - Université Paris-Saclay </strong><br>
@@ -449,12 +588,12 @@ Y_{s,t} = \mathbb{1}\{N_{s,t+h} &lt; 2\}, \qquad h \in \{30, 60\} \text{ minutes
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "Copié");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "Copié");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -511,6 +650,11 @@ Y_{s,t} = \mathbb{1}\{N_{s,t+h} &lt; 2\}, \qquad h \in \{30, 60\} \text{ minutes
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {

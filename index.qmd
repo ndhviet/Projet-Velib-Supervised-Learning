@@ -1,50 +1,253 @@
 ---
-title: "Bienvenue sur le projet  Velib Surpervised Learning"
+title: "Projet Velib Supervised Learning"
 author: "NGUYEN Duc Hoang Viet & Sun Zhenxuan"
 date: "2026-10-27"
 date-format: "DD/MM/YYYY"
-title-block-published: "Publié le"
+lang: fr
+language:
+  title-block-author-single: "Author"
+  title-block-author-plural: "Authors"
+  title-block-published: "Published"
+toc: false
+page-layout: full
+title-block-style: default
 ---
 
-# Présentation du projet
+## Présentation du projet
 
-Le système Vélib' repose sur la disponibilité des vélos dans chaque station : une station vide
-empêche de prendre un vélo, une station pleine empêche d'en déposer un. L'état actuel ne suffit
-pas, il faut anticiper.
+Le système Vélib' repose sur la disponibilité des vélos dans chaque station : une station vide empêche de prendre un vélo, une station pleine empêche d'en déposer un. L'état actuel ne suffit pas, il faut anticiper. L'étude porte sur 80 stations de Paris et de banlieue.
 
-**Question.** À partir de l'historique de disponibilité, une station aura-t-elle moins de deux
-vélos dans 30 ou 60 minutes ? Le projet compare des modèles d'apprentissage supervisé pour y
-répondre, en classification binaire :
+::::: {.grid}
+
+:::: {.g-col-12 .g-col-md-9}
+
+::: {.research-question}
+
+**Question de recherche**
+
+À partir de l'historique de disponibilité, une station aura-t-elle moins de deux vélos dans 30 ou 60 minutes ? Le projet compare des modèles d'apprentissage supervisé pour y répondre, en classification binaire :
 
 $$
-Y_{s,t} = \mathbb{1}\{N_{s,t+h} < 2\}, \qquad h \in \{30, 60\} \text{ minutes},
+Y_{s,t} = \mathbb{1}\{N_{s,t+h} < 2\},
+\qquad h \in \{30, 60\} \text{ minutes},
 $$
 
-où $N_{s,t+h}$ est le nombre de vélos de la station $s$ à l'instant $t+h$. L'étude porte sur
-80 stations de Paris et de banlieue.
+où $N_{s,t+h}$ est le nombre de vélos de la station $s$ à l'instant $t+h$.
 
-# Liste des parties
-
--   [Partie 1 : Exploration visuelle du réseau Vélib](chapters/Part1.qmd)
--   [Partie 2 : Qualité et préparation des données](chapters/Part2.qmd)
--   [Partie 3 : Modèles supervisés](chapters/Part3.qmd)
--   [Partie 4 : Comparaison des modèles](chapters/Part4.qmd)
--   [Partie 5 : Conclusion](chapters/Part5.qmd)
-
-
-::: callout-note
-## Consulter le rapport complet
-
-Vous pouvez consulter le rapport détaillé du projet (format PDF) en cliquant sur le lien ci-dessous :
-
-<a href="rapport/Rapport.pdf" target="_blank" style="font-weight: bold; text-decoration: underline;">  Ouvrir le rapport PDF </a>
 :::
 
-::: callout-note
-## Consulter le dashboard
-<a href="rapport/dashboard_velib.html" target="_blank">
-  <img src="rapport/darshboard_velib.png"
-       alt="Dashboard du projet"
-       style="max-width:100%; height:auto; border-radius:8px;">
+::::
+
+:::: {.g-col-12 .g-col-md-3}
+
+```{=html}
+<div class="project-summary"
+     style="border:1px solid #E2E8F0;
+            border-radius:10px;
+            padding:14px;
+            height:100%;
+            box-sizing:border-box;">
+
+  <div style="max-width:130px; margin:0 auto 10px;">
+
+    <svg viewBox="0 0 160 150"
+        xmlns="http://www.w3.org/2000/svg"
+        style="width:100%; height:auto; display:block;"
+        aria-hidden="true">
+
+      <!-- Circular background -->
+      <circle cx="80" cy="75" r="70"
+             fill="#DCFCE7"/>
+
+      <!-- Bicycle -->
+      <g transform="translate(0 15)"
+         stroke="#14532D"
+         stroke-width="3"
+         fill="none"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+
+         <circle cx="45" cy="72" r="22"/>
+         <circle cx="115" cy="72" r="22"/>
+
+         <path d="M45 72 L65 30 L88 72 Z
+              M88 72 L106 30 L115 72
+              M58 30 H72
+              M98 30 H115"/>
+
+       </g>
+
+      </svg>
+
+  </div>
+
+  <div style="text-align:center;
+              color:#14532D;
+              font-size:0.85rem;
+              font-weight:700;
+              margin-bottom:10px;">
+    Le projet en chiffres
+  </div>
+
+  <div class="summary-item">
+    <i class="bi bi-geo-alt"></i>
+    <div>
+      <strong>80</strong>
+      <span>Stations étudiées</span>
+    </div>
+  </div>
+
+  <div class="summary-item">
+    <i class="bi bi-clock"></i>
+    <div>
+      <strong>30 / 60 min</strong>
+      <span>Horizons de prévision</span>
+    </div>
+  </div>
+
+  <div class="summary-item">
+    <i class="bi bi-bicycle"></i>
+    <div>
+      <strong>&lt; 2 vélos</strong>
+      <span>Seuil de disponibilité</span>
+    </div>
+  </div>
+
+</div>
+```
+
+::::
+
+:::::
+
+
+
+
+
+## Structure du projet {#structure-du-projet}
+
+```{=html}
+<div class="project-grid compact-grid">
+
+  <a href="chapters/Part1.html" class="project-card">
+    <div class="project-icon">
+      <i class="bi bi-map"></i>
+    </div>
+    <div class="project-card-content">
+      <h3>Partie 1: Exploration visuelle</h3>
+      <p>Analyse du réseau Vélib'.</p>
+    </div>
+    <i class="bi bi-chevron-right card-arrow"></i>
+  </a>
+
+  <a href="chapters/Part2.html" class="project-card">
+    <div class="project-icon">
+      <i class="bi bi-database"></i>
+    </div>
+    <div class="project-card-content">
+      <h3>Partie 2: Qualité et préparation</h3>
+      <p>Nettoyage et préparation des données.</p>
+    </div>
+    <i class="bi bi-chevron-right card-arrow"></i>
+  </a>
+
+  <a href="chapters/Part3.html" class="project-card">
+    <div class="project-icon">
+      <i class="bi bi-diagram-3"></i>
+    </div>
+    <div class="project-card-content">
+      <h3>Partie 3: Modèles supervisés</h3>
+      <p>Apprentissage et classification binaire.</p>
+    </div>
+    <i class="bi bi-chevron-right card-arrow"></i>
+  </a>
+
+  <a href="chapters/Part4.html" class="project-card">
+    <div class="project-icon">
+      <i class="bi bi-bar-chart-line"></i>
+    </div>
+    <div class="project-card-content">
+      <h3>Partie 4: Comparaison des modèles</h3>
+      <p>Évaluation des performances.</p>
+    </div>
+    <i class="bi bi-chevron-right card-arrow"></i>
+  </a>
+
+  <a href="chapters/Part5.html" class="project-card">
+    <div class="project-icon">
+      <i class="bi bi-clipboard-check"></i>
+    </div>
+    <div class="project-card-content">
+      <h3>Partie 5: Conclusion</h3>
+      <p>Synthèse, limites et perspectives.</p>
+    </div>
+    <i class="bi bi-chevron-right card-arrow"></i>
+  </a>
+
+  <a href="rapport/Rapport.pdf"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="project-card report-card">
+
+  <div class="project-icon">
+    <i class="bi bi-file-earmark-pdf"></i>
+  </div>
+
+  <div class="project-card-content">
+    <h3>Rapport complet (PDF)</h3>
+    <p>Consulter le rapport du projet.</p>
+  </div>
+
+  <i class="bi bi-box-arrow-up-right card-arrow"></i>
+
 </a>
-:::
+
+</div>
+```
+
+
+## Dashboard interactif
+
+```{=html}
+<div class="dashboard-card">
+
+  <div class="dashboard-header">
+
+    <div class="project-icon">
+      <i class="bi bi-speedometer2"></i>
+    </div>
+
+    <div>
+      <h3>Explorer le réseau Vélib'</h3>
+      <p>
+        Découvrez les données et les visualisations
+        à travers le dashboard interactif du projet.
+      </p>
+    </div>
+
+  </div>
+  
+  <a href="rapport/dashboard_velib.html"
+     target="_blank"
+     rel="noopener noreferrer"
+     class="dashboard-preview">
+
+    <img src="rapport/darshboard_velib.png"
+         alt="Aperçu du dashboard interactif Vélib'"
+         loading="lazy">
+
+  </a>
+
+  <a href="rapport/dashboard_velib.html"
+     target="_blank"
+     rel="noopener noreferrer"
+     class="hero-btn hero-btn-primary">
+
+    <i class="bi bi-speedometer2"></i>
+    Ouvrir le dashboard
+    <i class="bi bi-box-arrow-up-right"></i>
+
+  </a>
+
+</div>
+```

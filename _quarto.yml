@@ -1,91 +1,106 @@
 project:
   type: website
-  output-dir: docs  # pour Github pages
+  output-dir: docs
   execute-dir: project
-  
+  resources:
+    - "rapport/**"
 
 jupyter: projet-velib
-  
+
+lang: fr
+
 website:
   title: "Projet Velib Supervised Learning"
-  favicon: assets/favicon-velib.svg   
-  page-navigation: true         
+  favicon: assets/favicon-velib.svg
+  page-navigation: true
   back-to-top-navigation: true
-  navbar:
-    logo: assets/favicon-velib.svg              
-    logo-alt: "Logo vélo"
 
- 
-    
+  navbar:
+    logo: assets/favicon-velib.svg
+    logo-alt: "Logo Vélib"
+    background: "#14532D"
+    foreground: "#FFFFFF"
+    search: true
+
     left:
       - href: index.qmd
         text: Accueil
+
       - href: chapters/Part1.qmd
-        text: "Exploration"
+        text: Exploration
+
       - href: chapters/Part2.qmd
-        text: "Qualité et Préparation "
+        text: Qualité et Préparation
+
       - href: chapters/Part3.qmd
-        text: "Modèles supervisés"
+        text: Modèles supervisés
+
       - href: chapters/Part4.qmd
-        text: "Comparaison des modèles"
+        text: Comparaison des modèles
+
       - href: chapters/Part5.qmd
-        text: "Conclusion"
+        text: Conclusion
 
     right:
       - icon: github
         href: https://github.com/ndhviet/Projet-Velib-Supervised-Learning
         target: _blank
+        aria-label: "GitHub du projet"
+
       - text: "Viet"
         icon: person-circle
         menu:
           - text: "GitHub"
             icon: github
             href: https://github.com/ndhviet
-            target: "_blank"
-            rel: "noopener noreferrer"
+            target: _blank
+
           - text: "Portfolio"
             icon: globe
             href: https://ndhviet.github.io/
-            target: "_blank"
-            rel: "noopener noreferrer"
+            target: _blank
+
           - text: "LinkedIn"
             icon: linkedin
             href: https://www.linkedin.com/in/hoang-viet1810/
-            target: "_blank"
-            rel: "noopener noreferrer"
+            target: _blank
+
       - text: "Sun"
         icon: person-circle
         menu:
           - text: "GitHub"
             icon: github
             href: https://github.com/Zhenxua
-            target: "_blank"
-            rel: "noopener noreferrer"
+            target: _blank
+
           - text: "LinkedIn"
             icon: linkedin
             href: https://www.linkedin.com/in/zhenxuan-sun-576607327/
-            target: "_blank"
-            rel: "noopener noreferrer"
-      
+            target: _blank
 
 format:
   html:
     theme: flatly
     css: assets/custom.css
-    #include-after-body: [assets/loading.html, assets/footer.html]
+
     include-before-body: [assets/loading.html]
     include-after-body: [assets/footer.html]
+
     toc: true
     toc-location: right
     toc-title: "Sur cette page"
+
     smooth-scroll: true
+    link-external-newwindow: true
+
     code-fold: true
     code-copy: true
     code-overflow: wrap
-    #code-block-bg: true
-    #code-block-border-left: "#2563EB"
+
     fontsize: 1.05em
+
     grid:
       body-width: 900px
       sidebar-width: 250px
+
     embed-resources: false

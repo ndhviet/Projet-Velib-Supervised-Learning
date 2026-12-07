@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
 
 <meta charset="utf-8">
 <meta name="generator" content="quarto-1.9.38">
@@ -7,7 +7,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="NGUYEN Duc Hoang Viet &amp; Sun Zhenxuan">
-<meta name="dcterms.date" content="2026-10-27">
 
 <title>Partie 4 Comparaison des modèles – Projet Velib Supervised Learning</title>
 <style>
@@ -80,7 +79,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-ca8a8daf5d9b3ce5e0e2f08038bc2ce5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-255d37426043b1611b78d01a1c8da6f6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -95,17 +94,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   ],
   "show-item-context": false,
   "language": {
-    "search-no-results-text": "No results",
-    "search-matching-documents-text": "matching documents",
-    "search-copy-link-title": "Copy link to search",
-    "search-hide-matches-text": "Hide additional matches",
-    "search-more-match-text": "more match in this document",
-    "search-more-matches-text": "more matches in this document",
-    "search-clear-button-title": "Clear",
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
     "search-text-placeholder": "",
-    "search-detached-cancel-button-title": "Cancel",
-    "search-submit-button-title": "Submit",
-    "search-label": "Search"
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
@@ -154,15 +153,15 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
-    <img src="../assets/favicon-velib.svg" alt="Logo vélo" class="navbar-logo light-content">
-    <img src="../assets/favicon-velib.svg" alt="Logo vélo" class="navbar-logo dark-content">
+    <img src="../assets/favicon-velib.svg" alt="Logo Vélib" class="navbar-logo light-content">
+    <img src="../assets/favicon-velib.svg" alt="Logo Vélib" class="navbar-logo dark-content">
     </a>
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">Projet Velib Supervised Learning</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Recherche"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -194,7 +193,7 @@ window.Quarto = {
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/ndhviet/Projet-Velib-Supervised-Learning" target="_blank"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/ndhviet/Projet-Velib-Supervised-Learning" target="_blank"> <i class="bi bi-github" role="img" aria-label="GitHub du projet">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -206,17 +205,17 @@ window.Quarto = {
     </a>
     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-viet">    
         <li>
-    <a class="dropdown-item" href="https://github.com/ndhviet" rel="noopener noreferrer" target="_blank"><i class="bi bi-github" role="img">
+    <a class="dropdown-item" href="https://github.com/ndhviet" target="_blank"><i class="bi bi-github" role="img">
 </i> 
  <span class="dropdown-text">GitHub</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://ndhviet.github.io/" rel="noopener noreferrer" target="_blank"><i class="bi bi-globe" role="img">
+    <a class="dropdown-item" href="https://ndhviet.github.io/" target="_blank"><i class="bi bi-globe" role="img">
 </i> 
  <span class="dropdown-text">Portfolio</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://www.linkedin.com/in/hoang-viet1810/" rel="noopener noreferrer" target="_blank"><i class="bi bi-linkedin" role="img">
+    <a class="dropdown-item" href="https://www.linkedin.com/in/hoang-viet1810/" target="_blank"><i class="bi bi-linkedin" role="img">
 </i> 
  <span class="dropdown-text">LinkedIn</span></a>
   </li>  
@@ -230,12 +229,12 @@ window.Quarto = {
     </a>
     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-sun">    
         <li>
-    <a class="dropdown-item" href="https://github.com/Zhenxua" rel="noopener noreferrer" target="_blank"><i class="bi bi-github" role="img">
+    <a class="dropdown-item" href="https://github.com/Zhenxua" target="_blank"><i class="bi bi-github" role="img">
 </i> 
  <span class="dropdown-text">GitHub</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="https://www.linkedin.com/in/zhenxuan-sun-576607327/" rel="noopener noreferrer" target="_blank"><i class="bi bi-linkedin" role="img">
+    <a class="dropdown-item" href="https://www.linkedin.com/in/zhenxuan-sun-576607327/" target="_blank"><i class="bi bi-linkedin" role="img">
 </i> 
  <span class="dropdown-text">LinkedIn</span></a>
   </li>  
@@ -407,7 +406,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">October 27, 2026</p>
+      <p class="date">27/10/2026</p>
     </div>
   </div>
   
@@ -422,7 +421,7 @@ window.Quarto = {
 <section id="évaluation-finale-sur-la-semaine-de-test" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Évaluation finale sur la semaine de test</h1>
 <p>Les modèles sont ajustés sur le train ; leurs hyperparamètres, leurs seuils et le choix du modèle retenu sont fixés sur la validation. La semaine de test n’est utilisée qu’une seule fois, pour chaque horizon.</p>
-<div id="3a77139f" class="cell" data-execution_count="2">
+<div id="67e44fb1" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -442,7 +441,7 @@ window.Quarto = {
 <summary>
 Voir les tableaux détaillés du test
 </summary>
-<div id="e6c58087" class="cell" data-execution_count="3">
+<div id="1f9dc85a" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Prédictions sur le test : calculées une seule fois, puis relues depuis le cache</span></span>
@@ -460,7 +459,7 @@ Voir les tableaux détaillés du test
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    at_recall <span class="op">=</span> precision_at_recall(te[<span class="st">"y"</span>], sc[chosen], pers[<span class="st">"recall"</span>])</span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"Même rappel (</span><span class="sc">{</span>pers[<span class="st">'recall'</span>]<span class="sc">:.3f}</span><span class="ss">) : précision </span><span class="sc">{</span>pers[<span class="st">'precision'</span>]<span class="sc">:.3f}</span><span class="ss"> pour la persistance "</span></span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"contre </span><span class="sc">{</span>at_recall<span class="sc">:.3f}</span><span class="ss"> pour </span><span class="sc">{</span>chosen<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>horizon 30 min | 59574 lignes | taux de positifs : 0.122 | modèle retenu : foret</code></pre>
@@ -819,7 +818,7 @@ horizon 60 min | 59322 lignes | taux de positifs : 0.122 | modèle retenu : boos
 </div>
 </div>
 </div>
-<div id="069fb4cd" class="cell" data-execution_count="4">
+<div id="08de9a4f" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display" data-execution_count="4">
 <div>
 
@@ -877,7 +876,7 @@ horizon 60 min | 59322 lignes | taux de positifs : 0.122 | modèle retenu : boos
 <p>Comme sur la validation, le test donne la meilleure AP à la forêt aléatoire à 30 min (0.816 contre 0.802) et au gradient boosting à 60 min (0.755 contre 0.748). L’écart entre les deux reste faible (≈ 0,01 en AP, F1 quasi identique).</p>
 <section id="courbes-précision-rappel-test" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="courbes-précision-rappel-test"><span class="header-section-number">1.1</span> Courbes précision-rappel (test)</h2>
-<div id="210202ed" class="cell" data-execution_count="5">
+<div id="8647a16f" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>panels <span class="op">=</span> {}</span>
@@ -887,7 +886,7 @@ horizon 60 min | 59322 lignes | taux de positifs : 0.122 | modèle retenu : boos
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    panels[h] <span class="op">=</span> {<span class="st">"y"</span>: te[<span class="st">"y"</span>].to_numpy(),</span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"modèle"</span>: (chosen, sc[chosen], (sc[chosen] <span class="op">&gt;</span> taus[chosen]).astype(<span class="bu">int</span>)),</span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"persistance"</span>: (sc[<span class="st">"persistance"</span>], (te[<span class="st">"N"</span>].to_numpy() <span class="op">&lt;</span> <span class="dv">2</span>).astype(<span class="bu">int</span>))}</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>pr_curves(panels)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>pr_curves(panels)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -904,7 +903,7 @@ horizon 60 min | 59322 lignes | taux de positifs : 0.122 | modèle retenu : boos
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Lecture des résultats
+<span class="screen-reader-only">Astuce</span>Lecture des résultats
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -924,11 +923,11 @@ horizon 60 min | 59322 lignes | taux de positifs : 0.122 | modèle retenu : boos
 <section id="intervalles-de-confiance-de-lap" class="level2" data-number="1.2">
 <h2 data-number="1.2" class="anchored" data-anchor-id="intervalles-de-confiance-de-lap"><span class="header-section-number">1.2</span> Intervalles de confiance de l’AP</h2>
 <p>L’AP de chaque modèle est calculée sur la semaine de test, avec un intervalle à 95 % obtenu par bootstrap des stations (les mêmes stations sont tirées pour tous les modèles). Le modèle retenu sur la validation est en rouge ; la ligne pointillée est la persistance, avec son intervalle en gris. Quand les intervalles de deux modèles se chevauchent, le test ne permet pas de les départager.</p>
-<div id="4a914996" class="cell" data-execution_count="6">
+<div id="142f37f6" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>fig, tables <span class="op">=</span> plot_ap_ci(R, TE, B<span class="op">=</span><span class="dv">200</span>)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -942,7 +941,7 @@ horizon 60 min | 59322 lignes | taux de positifs : 0.122 | modèle retenu : boos
 <summary>
 Valeurs de l’AP et intervalles
 </summary>
-<div id="58845453" class="cell" data-execution_count="7">
+<div id="5b8cf9ac" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-stdout">
 <pre><code>horizon 30 min</code></pre>
 </div>
@@ -1077,7 +1076,7 @@ Valeurs de l’AP et intervalles
 </section>
 <section id="résultats-par-groupe-dispersion-et-incertitude" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Résultats par groupe, dispersion et incertitude</h1>
-<div id="eff9410a" class="cell" data-execution_count="8">
+<div id="e3a79536" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display" data-execution_count="8">
 <div>
 
@@ -1216,7 +1215,7 @@ Valeurs de l’AP et intervalles
 <summary>
 Détaillé
 </summary>
-<div id="110e895d" class="cell" data-execution_count="9">
+<div id="f342f27e" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>SCORED <span class="op">=</span> {}</span>
@@ -1232,7 +1231,7 @@ Détaillé
 <span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> by <span class="kw">in</span> (<span class="st">"zone"</span>, <span class="st">"tranche"</span>, <span class="st">"jour_type"</span>):</span>
 <span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>        display(pd.concat({nom: metrics_by(s, by)[GROUP_COLS] <span class="cf">for</span> nom, s <span class="kw">in</span> SCORED[h].items()},</span>
 <span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>                          names<span class="op">=</span>[<span class="st">"modèle"</span>, by]).astype(<span class="bu">float</span>).<span class="bu">round</span>(<span class="dv">3</span>))</span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>===== horizon 30 min =====</code></pre>
@@ -1798,7 +1797,7 @@ Détaillé
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Lecture des résultats
+<span class="screen-reader-only">Astuce</span>Lecture des résultats
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1895,7 +1894,7 @@ Détaillé
 <section id="jour-par-jour-et-bootstrap-par-station" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="jour-par-jour-et-bootstrap-par-station"><span class="header-section-number">2.1</span> Jour par jour et bootstrap par station</h2>
 <p>Jour par jour : une mesure de dispersion qui respecte le temps. Bootstrap : les 80 stations sont rééchantillonnées avec remise (les lignes d’une même station sont dépendantes, rééchantillonner les lignes sous-estimerait l’incertitude). La différence modèle − persistance est calculée sur les mêmes stations tirées.</p>
-<div id="2596c51e" class="cell" data-execution_count="10">
+<div id="782942f0" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>B_BOOT <span class="op">=</span> <span class="dv">100</span>      <span class="co"># 100 pour travailler vite ; mettre 500 pour le rendu final</span></span>
@@ -1906,7 +1905,7 @@ Détaillé
 <span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    display(pd.concat({nom: daily_dispersion(s) <span class="cf">for</span> nom, s <span class="kw">in</span> SCORED[h].items()}, names<span class="op">=</span>[<span class="st">"modèle"</span>, <span class="st">"jour"</span>]).<span class="bu">round</span>(<span class="dv">3</span>))</span>
 <span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    display(station_bootstrap(SCORED[h][chosen], SCORED[h][<span class="st">"persistance"</span>],</span>
 <span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>                              labels<span class="op">=</span>(chosen, <span class="st">"persistance"</span>), B<span class="op">=</span>B_BOOT).<span class="bu">round</span>(<span class="dv">3</span>))</span>
-<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>===== horizon 30 min =====</code></pre>
@@ -2537,7 +2536,7 @@ Détaillé
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Lecture des résultats
+<span class="screen-reader-only">Astuce</span>Lecture des résultats
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -2649,7 +2648,7 @@ Détaillé
 <section id="station-par-station" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="station-par-station"><span class="header-section-number">2.2</span> Station par station</h2>
 <p>Les résultats précédents sont des moyennes. Cette section compare le modèle et la persistance <strong>station par station</strong>, pour vérifier que le gain est réparti sur l’ensemble des stations. On indique la part des stations où le F1 du modèle est au moins égal à celui de la persistance (stations ayant au moins un positif), puis les cinq stations où le modèle perd le plus (<code>gain_f1</code> = F1 modèle − F1 persistance).</p>
-<div id="5f06b0e8" class="cell" data-execution_count="11">
+<div id="93bf3d7e" class="cell" data-execution_count="11">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> h <span class="kw">in</span> HORIZONS:</span>
@@ -2659,7 +2658,7 @@ Détaillé
 <span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"horizon </span><span class="sc">{</span>h<span class="sc">}</span><span class="ss"> min | </span><span class="sc">{</span>chosen<span class="sc">}</span><span class="ss"> : F1 &gt;= F1 de la persistance sur </span><span class="sc">{</span>(avec_pos[<span class="st">'gain_f1'</span>] <span class="op">&gt;=</span> <span class="dv">0</span>)<span class="sc">.</span>mean()<span class="sc">:.0%}</span><span class="ss"> "</span></span>
 <span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"des </span><span class="sc">{</span><span class="bu">len</span>(avec_pos)<span class="sc">}</span><span class="ss"> stations ayant au moins un positif ; plus fortes pertes :"</span>)</span>
 <span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>    display(avec_pos.head(<span class="dv">5</span>).<span class="bu">round</span>(<span class="dv">3</span>))</span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>horizon 30 min | foret : F1 &gt;= F1 de la persistance sur 65% des 69 stations ayant au moins un positif ; plus fortes pertes :</code></pre>
@@ -2824,7 +2823,7 @@ horizon 60 min | boosting : F1 &gt;= F1 de la persistance sur 61% des 69 station
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Lecture des résultats
+<span class="screen-reader-only">Astuce</span>Lecture des résultats
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -2852,7 +2851,7 @@ horizon 60 min | boosting : F1 &gt;= F1 de la persistance sur 61% des 69 station
 <section id="erreurs-caractéristiques" class="level1" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> Erreurs caractéristiques</h1>
 <p>La persistance a raison par construction quand l’état ne change pas, et tort à chaque changement. On classe donc chaque ligne du test selon l’état de la station maintenant et son état réel à <span class="math inline">\(t+h\)</span> ; le tableau donne, pour chaque situation, la part de lignes prédites « vide » (toujours 0 % ou 100 % pour la persistance, qui ne regarde que l’état actuel).</p>
-<div id="ea6bde8b" class="cell" data-execution_count="12">
+<div id="66802fd9" class="cell" data-execution_count="12">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> h <span class="kw">in</span> HORIZONS:</span>
@@ -2876,7 +2875,7 @@ horizon 60 min | boosting : F1 &gt;= F1 de la persistance sur 61% des 69 station
 <span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a>           title<span class="op">=</span><span class="ss">f"Où se trouvent les erreurs — semaine de test, </span><span class="sc">{</span>h<span class="sc">}</span><span class="ss"> min (état maintenant → état à t+h)"</span>)</span>
 <span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a>    ax.legend(loc<span class="op">=</span><span class="st">"upper left"</span>)</span>
 <span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a>    fig.tight_layout()</span>
-<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>horizon 30 min</code></pre>
@@ -3021,7 +3020,7 @@ horizon 60 min | boosting : F1 &gt;= F1 de la persistance sur 61% des 69 station
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Lecture des résultats
+<span class="screen-reader-only">Astuce</span>Lecture des résultats
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -3038,7 +3037,7 @@ horizon 60 min | boosting : F1 &gt;= F1 de la persistance sur 61% des 69 station
 </div>
 </div>
 <p><strong>Rappel et précision selon l’heure</strong></p>
-<div id="c1ffa62c" class="cell" data-execution_count="13">
+<div id="cefc963f" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> h <span class="kw">in</span> HORIZONS:</span>
@@ -3054,7 +3053,7 @@ horizon 60 min | boosting : F1 &gt;= F1 de la persistance sur 61% des 69 station
 <span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>        ax.set_xticks(<span class="bu">range</span>(<span class="dv">0</span>, <span class="dv">24</span>, <span class="dv">3</span>))</span>
 <span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a>    axes[<span class="dv">0</span>].legend(loc<span class="op">=</span><span class="st">"lower left"</span>)</span>
 <span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a>    fig.tight_layout()</span>
-<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a>    plt.show()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -3077,7 +3076,7 @@ horizon 60 min | boosting : F1 &gt;= F1 de la persistance sur 61% des 69 station
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Lecture des résultats
+<span class="screen-reader-only">Astuce</span>Lecture des résultats
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -3112,7 +3111,7 @@ horizon 60 min | boosting : F1 &gt;= F1 de la persistance sur 61% des 69 station
 <li>la station 45504, dont les valeurs semblent figées dans le flux de données, est retirée.</li>
 </ol></li>
 </ul>
-<div id="ee53339e" class="cell" data-execution_count="14">
+<div id="92de3da1" class="cell" data-execution_count="14">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> h <span class="kw">in</span> HORIZONS:</span>
@@ -3127,7 +3126,7 @@ horizon 60 min | boosting : F1 &gt;= F1 de la persistance sur 61% des 69 station
 <span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>        table, _, _ <span class="op">=</span> evaluate_models(res, d, names<span class="op">=</span>[<span class="st">"persistance"</span>, chosen])</span>
 <span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"horizon </span><span class="sc">{</span>h<span class="sc">}</span><span class="ss"> min | </span><span class="sc">{</span>nom<span class="sc">}</span><span class="ss"> : </span><span class="sc">{</span><span class="bu">len</span>(d)<span class="sc">}</span><span class="ss"> lignes (référence : </span><span class="sc">{</span><span class="bu">len</span>(te)<span class="sc">}</span><span class="ss">)"</span>)</span>
 <span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a>        display(table[COLS].<span class="bu">round</span>(<span class="dv">3</span>))</span>
-<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>horizon 30 min | fermeture à t+h comptée comme positive : 59578 lignes (référence : 59574)</code></pre>
@@ -3381,7 +3380,7 @@ horizon 60 min | sans la station 45504 : 58578 lignes (référence : 59322)</cod
 <section id="apport-des-groupes-de-variables-ablation-validation" class="level1" data-number="5">
 <h1 data-number="5"><span class="header-section-number">5</span> Apport des groupes de variables (ablation, validation)</h1>
 <p>Une forêt est ajustée de nouveau sans chaque groupe de variables. La forêt est utilisée car elle est stable d’une graine à l’autre. À la différence de l’importance par permutation, le réajustement laisse des variables corrélées se remplacer : un faible écart signifie que le groupe est redondant, pas forcément inutile.</p>
-<div id="9b7f044b" class="cell" data-execution_count="15">
+<div id="e9236397" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ablation : réajustement coûteux, calculé une seule fois puis relu depuis le cache</span></span>
@@ -3391,7 +3390,7 @@ horizon 60 min | sans la station 45504 : 58578 lignes (référence : 59322)</cod
 <span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> h <span class="kw">in</span> HORIZONS:</span>
 <span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"horizon </span><span class="sc">{</span>h<span class="sc">}</span><span class="ss"> min"</span>)</span>
 <span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>    display(ABL[h].<span class="bu">round</span>(<span class="dv">3</span>))</span>
-<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>horizon 30 min</code></pre>
@@ -3537,7 +3536,7 @@ horizon 60 min</code></pre>
 
 </section>
 
-<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Retour au sommet</a></main> <!-- /main -->
 <div style="text-align:center; font-size:0.85em; color:#888; padding:25px;">
   <strong>© 2026 NGUYEN Duc Hoang Viet &amp; Sun Zhenxuan — Tous droits réservés.</strong><br>
   <strong> Projet Velib Surpervised Learning - Université Paris-Saclay </strong><br>
@@ -3568,12 +3567,12 @@ horizon 60 min</code></pre>
       // flash "checked"
       button.classList.add('code-copy-button-checked');
       var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
+      button.setAttribute("title", "Copié");
       let tooltip;
       if (window.bootstrap) {
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
+        button.setAttribute("data-bs-title", "Copié");
         tooltip = new bootstrap.Tooltip(button, 
           { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
@@ -3630,6 +3629,11 @@ horizon 60 min</code></pre>
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
