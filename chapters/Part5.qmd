@@ -87,6 +87,52 @@ plt.show()
 
 # Conclusions
 
+```{python}
+#| code-fold: true
+from velib_utils import evaluate_models, scored_frame, station_bootstrap
+
+TE = cached(f"cache/TE_{CRITERION}.joblib",
+            lambda: {h: evaluate_models(R[h], R[h]["test"]) for h in HORIZONS})
+
+fr = lambda x, d=3: f"{x:+.{d}f}".replace(".", ",")      # +0,113
+nb = lambda n: f"{int(n):,}".replace(",", "\u202f")      # 49 992
+
+rows = []
+for h in HORIZONS:
+    table, sc, taus = TE[h]
+    te, c = R[h]["test"], R[h]["chosen"]
+    sm = scored_frame(te, sc[c], sc[c] > taus[c])
+    sp = scored_frame(te, sc["persistance"], te["N"].to_numpy() < 2)
+    bs = station_bootstrap(sm, sp, labels=(c, "persistance"), B=500)
+    ap, f1 = bs.loc[f"AP ({c} - persistance)"], bs.loc[f"F1 ({c} - persistance)"]
+    cm = table.loc[c]
+    rows.append({
+        "Horizon (modèle)": f"{h} min ({c})",
+        "Gain d'AP [IC 95 %]": f"{fr(ap['moyenne'])} [{fr(ap['ic_bas'])[1:]} ; {fr(ap['ic_haut'])[1:]}]",
+        "Gain de F1 [IC 95 %]": f"{fr(f1['moyenne'])} [{fr(f1['ic_bas'])[1:]} ; {fr(f1['ic_haut'])[1:]}]",
+        "Matrice de confusion au seuil gelé":
+            f"VP {nb(cm['TP'])} · FP {nb(cm['FP'])} · FN {nb(cm['FN'])} · VN {nb(cm['TN'])}",
+    })
+pd.DataFrame(rows).set_index("Horizon (modèle)")
+```
+
+```{python}
+#| code-fold: true
+from sklearn.metrics import ConfusionMatrixDisplay
+fig, axes = plt.subplots(1, 2, figsize=(9, 4))
+for ax, h in zip(axes, HORIZONS):
+    table, sc, taus = TE[h]
+    te, c = R[h]["test"], R[h]["chosen"]
+    ConfusionMatrixDisplay.from_predictions(
+        te["y"], (sc[c] > taus[c]).astype(int), ax=ax, cmap="Blues", values_format="d",
+        display_labels=["pas de pénurie", "pénurie"], colorbar=False)
+    ax.set_title(f"{h} min ({c})")
+    ax.set_xlabel("Prédit"); ax.set_ylabel("Réel")
+fig.tight_layout()
+plt.show()
+```
+
+
 **Réponse à la question.** Sur la semaine de test (1er–8 octobre), le modèle retenu sur la validation classe les situations à risque mieux que la persistance :
 
 | Horizon | Modèle retenu | AP modèle / persistance | F1 modèle / persistance | Écart, IC à 95 % (bootstrap par stations) |
