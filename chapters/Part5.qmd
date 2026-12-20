@@ -132,15 +132,16 @@ fig.tight_layout()
 plt.show()
 ```
 
-
 **Réponse à la question.** Sur la semaine de test (1er–8 octobre), le modèle retenu sur la validation classe les situations à risque mieux que la persistance :
 
-| Horizon | Modèle retenu | AP modèle / persistance | F1 modèle / persistance | Écart, IC à 95 % (bootstrap par stations) |
-|---|---|---|---|---|
-| 30 min | forêt aléatoire | 0,816 / 0,702 | 0,741 / 0,729 | AP +0,113 [0,102 ; 0,125] · F1 +0,013 [0,007 ; 0,018] |
-| 60 min | boosting | 0,755 / 0,619 | 0,687 / 0,660 | AP +0,134 [0,123 ; 0,149] · F1 +0,028 [0,018 ; 0,037] |
+| Horizon | Modèle retenu | AP modèle / persistance | F1 modèle / persistance |
+|---|---|---|---|
+| 30 min | forêt aléatoire | 0,816 / 0,702 | 0,741 / 0,729 |
+| 60 min | boosting | 0,755 / 0,619 | 0,687 / 0,660 |
 
-Les intervalles de l'écart ne contiennent pas zéro : le gain est positif sur les deux métriques et aux deux horizons. Le modèle améliore surtout le **classement** des stations par risque (AP). Au point de fonctionnement de la persistance, le gain est plus modeste : à rappel égal, la précision passe de 0,729 à 0,749 à 30 min et de 0,660 à 0,700 à 60 min. Le score de la persistance est gradué (moins il y a de vélos, plus le risque est élevé), ce qui est favorable à cette référence.
+Les intervalles de l'écart (bootstrap par stations, tableau ci-dessus) ne contiennent pas zéro : le gain est positif sur les deux métriques et aux deux horizons. Le modèle améliore surtout le **classement** des stations par risque (AP). Au point de fonctionnement de la persistance, le gain est plus modeste : à rappel égal, la précision passe de 0,729 à 0,749 à 30 min et de 0,660 à 0,700 à 60 min. Le score de la persistance est gradué (moins il y a de vélos, plus le risque est élevé), ce qui est favorable à cette référence.
+
+**Matrices de confusion au seuil gelé.** À 30 min, la forêt détecte 5 593 des 7 253 pénuries (rappel 0,771) avec 2 245 fausses alarmes (précision 0,714). À 60 min, le boosting détecte 5 306 des 7 223 pénuries (rappel 0,735) avec 2 909 fausses alarmes (précision 0,646). Environ une pénurie sur quatre n'est donc pas annoncée (1 660 et 1 917 cas), et le nombre de fausses alarmes augmente avec l'horizon.
 
 **D'où vient le gain.** La persistance a raison tant que l'état ne change pas, ce qui concerne 93 % des lignes de test à 30 min (92 % à 60 min). L'apport du modèle se situe dans les transitions : il repère 18 % des stations qui deviennent vides à 30 min (31 % à 60 min), ce que la persistance ne peut jamais faire. En contrepartie, il prédit « vide » pour 94 % des stations vides qui redeviennent disponibles à 30 min (80 % à 60 min), contre 100 % pour la persistance, et déclenche à tort une alerte sur 0,8 % des stations qui restent disponibles (1,9 % à 60 min).
 
@@ -168,7 +169,7 @@ Ce sont des associations mesurées sur cette période, pas des effets.
 - **Durée.** Une seule semaine de test, un peu plus d'un mois de données et 80 stations : la saisonnalité et les vacances ne sont pas couvertes, et les résultats peuvent changer sur une autre période.
 - **Pénuries manquées.** Le modèle laisse passer la majorité des stations qui se vident (environ 82 % à 30 min et 69 % à 60 min).
 - **Stations rares.** Certaines stations ont très peu de pénuries (4 à 30 cas dans la semaine) : leurs scores sont bruités, et c'est là que le modèle perd le plus face à la persistance.
-- **Écart de F1 modeste.** Le gain en F1 est faible (+0,013 à 30 min, +0,028 à 60 min) : l'apport principal est le classement des stations (AP), pas la décision à un seuil donné.
+- **Écart de F1 modeste.** Le gain en F1 est faible (+0,012 à 30 min, +0,027 à 60 min) : l'apport principal est le classement des stations (AP), pas la décision à un seuil donné.
 - **Choix entre modèles.** Forêt et boosting sont pratiquement à égalité : le modèle retenu sur la validation n'est pas significativement meilleur que l'autre.
 - **Réentraînement.** Les modèles sont ajustés sur le train seul (jusqu'au 23 septembre) et non réajustés sur toutes les données.
 - **Associations.** L'analyse des variables (ablation) mesure des associations sur cette période, pas des effets causaux.

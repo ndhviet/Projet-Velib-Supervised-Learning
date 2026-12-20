@@ -32,29 +32,11 @@ La démarche suit un protocole strict : découpage **chronologique** (train, val
 
 ## Reproduire le projet
 
-### Option 1 : script automatique
-
 ```bash
 git clone https://github.com/ndhviet/Projet-Velib-Supervised-Learning.git
 cd Projet-Velib-Supervised-Learning
 bash setup.sh          # crée .venv, installe les paquets, enregistre le noyau Jupyter
 quarto render          # génère le site dans docs/
-```
-
-### Option 2 : installation manuelle
-
-```bash
-git clone https://github.com/ndhviet/Projet-Velib-Supervised-Learning.git
-cd Projet-Velib-Supervised-Learning
-python -m venv .venv
-```
-
-Activer l'environnement (`.venv\Scripts\activate` sous Windows, `source .venv/bin/activate` sous macOS et Linux), puis :
-
-```bash
-pip install -r requirements.txt
-python -m ipykernel install --user --name projet-velib   # noyau utilisé par les fichiers .qmd
-quarto render                                            # génère le site dans docs/
 ```
 
 ## Définition exacte de la variable cible

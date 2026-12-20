@@ -1,0 +1,460 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "---\n",
+        "title: \"Partie 2 Qualité et préparation des données\"\n",
+        "author: \"NGUYEN Duc Hoang Viet  & Sun Zhenxuan\"\n",
+        "date: \"2026-12-20\"\n",
+        "date-format: \"DD/MM/YYYY\"\n",
+        "lang: fr\n",
+        "language:\n",
+        "  title-block-author-single: \"Author\"\n",
+        "  title-block-author-plural: \"Authors\"\n",
+        "  title-block-published: \"Published\"\n",
+        "  \n",
+        "jupyter: projet-velib\n",
+        "number-sections: true \n",
+        "code-fold: false\n",
+        "execute:\n",
+        "  warning: false\n",
+        "  message: false\n",
+        "---"
+      ],
+      "id": "70f1810e"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| echo: false\n",
+        "import numpy as np\n",
+        "import pandas as pd\n",
+        "from velib_utils import (load_raw_dt, coverage, qualite, prepare_sets, population_table,\n",
+        "                         split_summary, n_unaligned, FEATURE_GROUPS, TZ)"
+      ],
+      "id": "3d5f80ff",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Extraction et vérification des données\n",
+        "\n",
+        "Les données sont téléchargées depuis `docs.ambroise.cloud` ; leur empreinte MD5 est vérifiée à chaque chargement (le calcul s'arrête si elle ne correspond pas)."
+      ],
+      "id": "4c5f8855"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| echo: false\n",
+        "raw = load_raw_dt(verbose=True)\n",
+        "raw.head(3)"
+      ],
+      "id": "1308c1c4",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Résumé des données\n",
+        "\n",
+        "## Aperçu des données"
+      ],
+      "id": "d651adfc"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| code-fold: true\n",
+        "print(\"Nombre de lignes :\", raw.shape[0])\n",
+        "print(\"Nombre de colonnes :\", raw.shape[1])"
+      ],
+      "id": "151c7442",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "raw.info()"
+      ],
+      "id": "fb0d575a",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "coverage(raw)"
+      ],
+      "id": "a30f2c83",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Contrôle de la qualité des données\n",
+        "\n",
+        "Avant toute analyse, on vérifie la qualité du jeu de données : présence de doublons et de valeurs manquantes.\n",
+        "\n",
+        "### Lignes dupliquées"
+      ],
+      "id": "d7eb9bf7"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| code-fold: true\n",
+        "print(\"Nombre de lignes dupliquées :\", raw.duplicated().sum())"
+      ],
+      "id": "e101b542",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "### Valeurs manquantes"
+      ],
+      "id": "90322eb9"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| code-fold: true\n",
+        "na = raw.isna().sum()\n",
+        "na[na > 0].to_frame(\"manquantes\").assign(part=lambda d: (d[\"manquantes\"] / len(raw)).round(4))"
+      ],
+      "id": "ae06547c",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Seule la colonne `capacity` contient des valeurs manquantes (1 920 lignes, soit environ 0,6 % des données). Toutes les autres colonnes sont complètes.\n",
+        "\n",
+        "#### Où manque la capacité ?"
+      ],
+      "id": "81dec4b5"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| code-fold: true\n",
+        "missing_capacity = raw[raw[\"capacity\"].isna()]\n",
+        "print(\"Stations concernées :\", missing_capacity[\"station_code\"].nunique())\n",
+        "print(\"Observations par station :\", missing_capacity[\"station_code\"].value_counts().unique())\n",
+        "g = missing_capacity.groupby(\"collected_at_utc\")[\"station_code\"].nunique()\n",
+        "print(\"Nombre de stations concernées, par horodatage :\")\n",
+        "print(g.value_counts())"
+      ],
+      "id": "42f912f3",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Les valeurs manquantes ne sont pas dispersées au hasard : elles concernent **les 80 stations**, chacune ayant exactement **24 observations** sans capacité. Il s'agit donc d'un problème lié à une **période de collecte** (24 relevés par station, sur 26 horodatages : 22 communs aux 80 stations et 4 où seul un des deux groupes, Paris ou banlieue, a été collecté), et non à certaines stations ni à des erreurs ponctuelles de mesure.\n",
+        "\n",
+        "La capacité est constante pour une station donnée : c'est un attribut statique. On la complète donc par station à partir de ses autres relevés (maximum observé). Ce n'est ni une interpolation ni une fuite d'information du futur. La variable n'intervient pas dans la définition de la cible, qui repose sur `mechanical_bikes + electric_bikes`.\n",
+        "\n",
+        "### Cohérence interne et statut des stations {#sec-coherence}"
+      ],
+      "id": "f92f0f10"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "Q = qualite(raw)\n",
+        "Q[\"coherence\"]"
+      ],
+      "id": "e87b4b69",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "- **`vélos + bornettes > capacité`** (2 256 lignes) est concentré sur quelques stations : la station 45504 en regroupe à elle seule 1 641 (environ 73 %), suivie des stations 9104 (400) et 40007 (145). La capacité déclarée y est peu fiable. C'est pourquoi le taux de remplissage est calculé par `vélos / (vélos + bornettes)` plutôt que par rapport à `capacity`.\n",
+        "- **`vélos + bornettes < capacité`** (168 340 lignes, environ la moitié du jeu) reflète simplement des bornettes hors service.\n",
+        "- **`vélos > capacité`** (86 lignes) et **`capacité manquante`** (1 920 lignes, soit 80 stations × 24 relevés) sont marginaux. Aucune ligne n'a `capacité == 0`, ni `vélos + bornettes == 0`.\n",
+        "\n",
+        "#### Stations quasi figées et incohérences de capacité"
+      ],
+      "id": "b9873aac"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| code-fold: true\n",
+        "S_ = Q[\"static_stations\"]\n",
+        "top = S_.nlargest(5, \"unchanged_share\").index.union(S_.nlargest(5, \"over_capacity_rows\").index)\n",
+        "S_.loc[top].sort_values(\"unchanged_share\", ascending=False).round(3)"
+      ],
+      "id": "1b09b1f9",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Une station typique est inchangée d'un relevé à l'autre dans 38 % des cas (médiane sur les 80 stations) ; la station **45504** l'est dans 89 % des cas et concentre l'essentiel des incohérences de capacité. Elle est traitée comme suspecte et écartée dans l'analyse de sensibilité (Partie 3).\n",
+        "\n",
+        "#### Statut des stations"
+      ],
+      "id": "b0ecb70d"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| code-fold: true\n",
+        "closed = raw[\"is_renting\"] == 0\n",
+        "print(raw[[\"is_installed\", \"is_renting\", \"is_returning\"]].apply(lambda s: s.value_counts()))\n",
+        "print()\n",
+        "print(f\"Lignes hors service : {closed.sum()} ({closed.mean():.2%})\")\n",
+        "print(\"is_renting == 0 et is_returning == 0 sur les mêmes lignes :\",\n",
+        "      (closed == (raw[\"is_returning\"] == 0)).all())"
+      ],
+      "id": "562320c4",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Les stations hors service représentent 812 lignes (0,25 %). Elles ont `is_renting = is_returning = 0` sur exactement les mêmes lignes ; une seule des deux variables suffit donc.\n",
+        "\n",
+        "### Fiabilité de la collecte {#sec-collecte}\n",
+        "\n",
+        "#### Interruptions de collecte"
+      ],
+      "id": "0dbf8895"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "Q[\"gaps\"]"
+      ],
+      "id": "26d36662",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "#### Relevés incomplets"
+      ],
+      "id": "514b48db"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| code-fold: true\n",
+        "print(f\"{Q['n_incomplets']} relevés incomplets ; ensembles de stations disjoints et couvrant les 80 stations : {Q['complementaires']}\")\n",
+        "Q[\"ensembles_incomplets\"]"
+      ],
+      "id": "c8f7038a",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "#### Stations fermées (`is_renting = 0`)"
+      ],
+      "id": "fb9338b9"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "Q[\"fermetures\"]"
+      ],
+      "id": "881d14b9",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "#### Fiabilité de `source_updated_at`"
+      ],
+      "id": "facd223f"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| code-fold: true\n",
+        "print(\"collected_at_utc - source_updated_at (minutes):\")\n",
+        "display(Q[\"retard_source\"].round(1).to_frame(\"minutes\").T)\n",
+        "print(\"rows whose source timestamp did not change while the bike count did:\",\n",
+        "      Q[\"source_figee_mais_velos_changent\"])"
+      ],
+      "id": "f8e784de",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "`source_updated_at` ne permet pas de dater l'état des stations de façon fiable :\n",
+        "\n",
+        "- l'horodatage de la source est en retard sur la collecte : de 62 min en médiane, 98 min pour 90 % des lignes et 150 min pour 99 % d'entre elles, avec un maximum d'environ 20 h ;\n",
+        "- dans 91 373 lignes (environ 28 %), il ne change pas alors que le nombre de vélos change.\n",
+        "\n",
+        "Nous utilisons donc `collected_at_utc` comme seule référence temporelle et n'employons pas `source_updated_at` dans les variables du modèle.\n",
+        "\n",
+        "# Grille régulière, cible et population"
+      ],
+      "id": "2c72ddb5"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| code-fold: true\n",
+        "HORIZONS = (30, 60)\n",
+        "S = {h: prepare_sets(raw, h) for h in HORIZONS}\n",
+        "\n",
+        "print(\"Lignes brutes écartées car hors grille de 15 minutes :\", n_unaligned(raw))\n",
+        "print()\n",
+        "for h in HORIZONS:\n",
+        "    print(f\"horizon {h} min\")\n",
+        "    display(population_table(S[h][\"reason\"], h))\n",
+        "    print()"
+      ],
+      "id": "12874431",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Distribution de la cible"
+      ],
+      "id": "be9ed6f2"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| code-fold: true\n",
+        "tr = S[30][\"train\"]\n",
+        "hour = tr[\"t\"].dt.tz_convert(TZ).dt.hour\n",
+        "\n",
+        "display(tr.groupby(hour)[\"y\"].mean().rename(\"taux de positifs par heure (Paris), train\").to_frame().T.round(3))\n",
+        "display(tr.groupby(np.where(tr[\"paris\"] == 1, \"Paris\", \"banlieue\"))[\"y\"].mean()\n",
+        "          .rename(\"taux de positifs, train\").to_frame().round(3))\n",
+        "display(tr.groupby(\"station_code\")[\"y\"].mean().describe()\n",
+        "          .rename(\"taux de positifs par station, train\").to_frame().T.round(3))\n",
+        "\n",
+        "trval = pd.concat([S[30][\"train\"], S[30][\"val\"]])\n",
+        "week = trval[\"t\"].dt.tz_convert(TZ).dt.isocalendar().week.to_numpy()\n",
+        "trval.groupby(week)[\"y\"].mean().rename(\"taux de positifs par semaine ISO (train + val)\").to_frame().T.round(3)"
+      ],
+      "id": "6becf75a",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Découpage chronologique"
+      ],
+      "id": "8cb44c23"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| code-fold: true\n",
+        "for h in HORIZONS:\n",
+        "    print(f\"horizon {h} min\")\n",
+        "    display(split_summary(S[h]))"
+      ],
+      "id": "3774735d",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Variables"
+      ],
+      "id": "984b5f12"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "pd.Series({g: \", \".join(f) for g, f in FEATURE_GROUPS.items()}, name=\"variables\").to_frame()"
+      ],
+      "id": "53ac4d08",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| code-fold: true\n",
+        "FEATS = S[30][\"FEATS\"]\n",
+        "\n",
+        "display(tr[FEATS].isna().mean().rename(\"part de valeurs manquantes (train)\").to_frame().T.round(3))\n",
+        "display(tr.groupby(pd.cut(tr[\"N\"], [-1, 0, 1, 2, 4, 8, 100]), observed=True)[\"y\"].mean()\n",
+        "          .rename(\"P(y = 1 | vélos maintenant), train\").to_frame().T.round(3))"
+      ],
+      "id": "4a8bfa1f",
+      "execution_count": null,
+      "outputs": []
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "projet-velib",
+      "language": "python",
+      "display_name": "projet-velib",
+      "path": "/Users/nguyenduchoangviet/Library/Jupyter/kernels/projet-velib"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}

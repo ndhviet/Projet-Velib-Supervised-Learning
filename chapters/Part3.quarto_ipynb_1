@@ -1,0 +1,1031 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "---\n",
+        "title: \"Partie 3 Modèles supervisés\"\n",
+        "author: \"NGUYEN Duc Hoang Viet  & Sun Zhenxuan\"\n",
+        "date: \"2026-12-20\"\n",
+        "date-format: \"DD/MM/YYYY\"\n",
+        "lang: fr\n",
+        "language:\n",
+        "  title-block-author-single: \"Author\"\n",
+        "  title-block-author-plural: \"Authors\"\n",
+        "  title-block-published: \"Published\"\n",
+        "  \n",
+        "jupyter: projet-velib\n",
+        "number-sections: true \n",
+        "code-fold: false\n",
+        "execute:\n",
+        "  warning: false\n",
+        "  message: false\n",
+        "---\n",
+        "\n",
+        "# Construction du modèle supervisé\n",
+        "\n",
+        "Pour chaque station $s$ et chaque instant $t$ (pas de 15 minutes), on définit le nombre total de vélos disponibles par\n",
+        "\n",
+        "$$\n",
+        "N_{s,t} = M_{s,t} + E_{s,t}\n",
+        "$$\n",
+        "\n",
+        "où $M_{s,t}$ et $E_{s,t}$ désignent respectivement les nombres de vélos mécaniques et électriques. La variable à prédire, pour un horizon $h \\in \\{30, 60\\}$ minutes, est définie par :\n",
+        "\n",
+        "$$\n",
+        "Y_{s,t} = \\mathbf{1}\\{N_{s,t+h} < 2\\}\n",
+        "$$\n",
+        "\n",
+        "Elle vaut 1 si la station compte moins de deux vélos $h$ minutes plus tard, et 0 sinon. Elle suit une loi de Bernoulli de paramètre $p_{s,t}$ :\n",
+        "\n",
+        "$$\n",
+        "Y_{s,t} \\sim \\mathrm{Bernoulli}(p_{s,t}),\n",
+        "\\qquad\n",
+        "p_{s,t} = \\mathbb{P}(Y_{s,t}=1).\n",
+        "$$\n",
+        "\n",
+        "On note $X_{s,t}$ l'ensemble des informations disponibles à l'instant $t$. L'objectif est d'estimer :\n",
+        "\n",
+        "$$\n",
+        "p(x) = \\mathbb{P}(Y_{s,t}=1 \\mid X_{s,t}=x).\n",
+        "$$\n",
+        "\n",
+        "Les lignes pour lesquelles la station n'est pas observée ou est fermée à $t$ ou à $t+h$ sont exclues. Aucune valeur manquante n'est interpolée : les rares retards qui tombent dans une panne ou une fermeture restent `NaN`, et les modèles les remplacent par la médiane du train (calculée sur le train seul).\n",
+        "\n",
+        "## Préparation des données\n",
+        "\n",
+        "La grille, la cible, la population et le découpage chronologique sont décrits en Partie 2. Ici, on construit simplement les jeux de données des deux horizons."
+      ],
+      "id": "3eda54d9"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| echo: false\n",
+        "import os\n",
+        "import inspect\n",
+        "import joblib\n",
+        "import numpy as np\n",
+        "import pandas as pd\n",
+        "import matplotlib.pyplot as plt\n",
+        "from sklearn.impute import SimpleImputer\n",
+        "from sklearn.metrics import precision_score, recall_score, f1_score\n",
+        "from sklearn.naive_bayes import GaussianNB\n",
+        "from IPython.display import Image\n",
+        "from sklearn.inspection import permutation_importance\n",
+        "from sklearn.metrics import precision_score, recall_score, f1_score, precision_recall_curve\n",
+        "\n",
+        "from velib_utils import (load_raw_dt, prepare_sets, pipeline_horizon, evaluate_models,\n",
+        "                         precision_at_recall, BayesNaifGaussien, scored_frame, metrics_by,daily_dispersion,\n",
+        "                         station_bootstrap, station_comparison, situation_table, pr_curves,\n",
+        "                         correlated_pairs, seed_sensitivity, pca_val, plot_validation_summary,  \n",
+        "                         SUSPECT_STATION, TZ, predict_now, summary_predictions, plot_predictions_zone)\n",
+        "                         \n",
+        "\n",
+        "raw = load_raw_dt()\n",
+        "HORIZONS = (30, 60)\n",
+        "\n",
+        "CRITERION = \"f1\"      # \"f1\" : F1 maximal ; \"cout\" : coût moyen minimal (c_FN / c_FP = 5, hypothèse provisoire)\n",
+        "os.makedirs(\"cache\", exist_ok=True)\n",
+        "CACHE = f\"cache/modeles_R_{CRITERION}.joblib\"\n",
+        "\n",
+        "if os.path.exists(CACHE):\n",
+        "    R = joblib.load(CACHE)\n",
+        "else:\n",
+        "    R = {h: pipeline_horizon(raw, h, criterion=CRITERION) for h in HORIZONS}\n",
+        "    joblib.dump(R, CACHE)\n",
+        "S = R    "
+      ],
+      "id": "72bfdae7",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| code-fold: true\n",
+        "for h in HORIZONS:\n",
+        "    print(f\"horizon {h} min | nombre de variables : {len(S[h]['FEATS'])}\")\n",
+        "    for nom in [\"train\", \"val\", \"test\"]:\n",
+        "        part = S[h][nom]\n",
+        "        print(f\"  {nom:5s} | lignes : {len(part):6d} | de {part['t'].min()} à {part['t'].max()}\")\n",
+        "    print()\n"
+      ],
+      "id": "27ea9377",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Modèles de Références\n",
+        "\n",
+        "Deux règles sans apprentissage servent de points de comparaison : la classe majoritaire (toujours prédire « pas de pénurie ») et la persistance (l'état dans $h$ minutes est supposé égal à l'état actuel).\n",
+        "\n",
+        "$$\n",
+        "\\hat y^{\\text{maj}}(x) = \\mathbf 1\\{\\hat\\pi > 1/2\\}, \\qquad\n",
+        "\\hat y^{\\text{pers}}_{s,t} = \\mathbf 1\\{N_{s,t} < 2\\}.\n",
+        "$$"
+      ],
+      "id": "32aec653"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| code-fold: true\n",
+        "rows = []\n",
+        "for h in HORIZONS:\n",
+        "    val, train = S[h][\"val\"], S[h][\"train\"]\n",
+        "    y_val = val[\"y\"].to_numpy()\n",
+        "    classe_maj = np.bincount(train[\"y\"].to_numpy()).argmax()\n",
+        "    pred_pers = (val[\"N\"].to_numpy() < 2).astype(int)\n",
+        "    rows.append({\"horizon (min)\": h,\n",
+        "                 \"erreur majoritaire\": np.mean(y_val != classe_maj),\n",
+        "                 \"erreur persistance\": np.mean(y_val != pred_pers),\n",
+        "                 \"précision persistance\": precision_score(y_val, pred_pers),\n",
+        "                 \"rappel persistance\": recall_score(y_val, pred_pers),\n",
+        "                 \"F1 persistance\": f1_score(y_val, pred_pers)})\n",
+        "pd.DataFrame(rows).set_index(\"horizon (min)\").round(3)"
+      ],
+      "id": "d7601075",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Bayes naïf gaussien\n",
+        "\n",
+        "Le modèle repose sur la formule de Bayes :\n",
+        "\n",
+        "$$\n",
+        "p(x) = \\frac{\\pi f_1(x)}{\\pi f_1(x) + (1-\\pi) f_0(x)},\n",
+        "\\qquad \\pi = \\mathbb{P}(Y=1),\n",
+        "$$\n",
+        "\n",
+        "où $f_y$ est la densité de $X$ sachant $Y=y$, avec deux hypothèses :\n",
+        "\n",
+        "1. **Gaussienne** : $X_j \\mid Y=y \\sim \\mathcal N(\\mu_{j,y}, \\sigma^2_{j,y})$.\n",
+        "2. **Indépendance conditionnelle** (le côté « naïf ») : $f_y(x) = \\prod_j f_{j,y}(x_j)$.\n",
+        "\n",
+        "Les paramètres $\\pi$, $\\mu_{j,y}$, $\\sigma^2_{j,y}$ sont estimés sur le jeu d'apprentissage uniquement. La variable `dow` (0 à 6) n'est pas utilisée : un modèle gaussien la lirait comme une grandeur ordonnée (dimanche « loin » de lundi) ; on garde `weekend` et l'heure."
+      ],
+      "id": "829f59d0"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| eval: false\n",
+        "#| code-fold: true\n",
+        "#| code-summary: \"Code du Bayes naïf\"\n",
+        "class BayesNaifGaussien:\n",
+        "    \"\"\"Classifieur de Bayes naïf gaussien, écrit à la main.\"\"\"\n",
+        "\n",
+        "    def fit(self, X, y, eps=1e-9):\n",
+        "        X, y = np.asarray(X, dtype=float), np.asarray(y)\n",
+        "        self.classes_ = np.unique(y)\n",
+        "        # pi_ : proportion de chaque classe (partie Bernoulli de Y)\n",
+        "        self.pi_ = np.array([np.mean(y == k) for k in self.classes_])\n",
+        "        # Hypothèse 1 : une moyenne et un écart-type par variable et par classe\n",
+        "        self.mu_ = np.array([X[y == k].mean(axis=0) for k in self.classes_])\n",
+        "        self.sigma_ = np.array([X[y == k].std(axis=0) for k in self.classes_]) + eps\n",
+        "        return self\n",
+        "\n",
+        "    def _log_densite(self, X, k):\n",
+        "        mu, sigma = self.mu_[k], self.sigma_[k]\n",
+        "        # log-densité gaussienne de chaque variable (hypothèse 1)\n",
+        "        log_f_1d = (-0.5 * np.log(2 * np.pi) - np.log(sigma)\n",
+        "                    - (X - mu) ** 2 / (2 * sigma ** 2))        # (n, nb_variables)\n",
+        "        # Hypothèse 2 : indépendance conditionnelle -> somme des log-densités\n",
+        "        return np.sum(log_f_1d, axis=1)                         # (n,)\n",
+        "\n",
+        "    def _log_posterieurs(self, X):\n",
+        "        return np.array([np.log(self.pi_[k]) + self._log_densite(X, k)\n",
+        "                         for k in range(len(self.classes_))])    # (2, n)\n",
+        "\n",
+        "    def predict_proba(self, X):\n",
+        "        lp = self._log_posterieurs(np.asarray(X, dtype=float))\n",
+        "        lp = lp - lp.max(axis=0)          # stabilité numérique\n",
+        "        p = np.exp(lp)\n",
+        "        return (p / p.sum(axis=0)).T      # colonne 1 = P(Y = 1 | x)\n",
+        "\n",
+        "    def predict(self, X, tau=None):\n",
+        "        if tau is None:\n",
+        "            return self.classes_[np.argmax(self._log_posterieurs(np.asarray(X, dtype=float)), axis=0)]\n",
+        "        return (self.predict_proba(X)[:, 1] > tau).astype(int)\n",
+        "\n",
+        "\n",
+        "class _BayesImpute:\n",
+        "    \"\"\"Médiane du train pour les NaN, puis Bayes naïf gaussien écrit à la main.\"\"\"\n",
+        "\n",
+        "    def fit(self, X, y):\n",
+        "        self.imp_ = _imp().fit(X)\n",
+        "        self.nb_ = BayesNaifGaussien().fit(self.imp_.transform(X), y)\n",
+        "        return self\n",
+        "\n",
+        "    def predict_proba(self, X):\n",
+        "        return self.nb_.predict_proba(self.imp_.transform(X))"
+      ],
+      "id": "a7c77570",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "**Ce que le modèle a appris**"
+      ],
+      "id": "4999eebc"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| code-fold: true\n",
+        "S30 = S[30]\n",
+        "FEATS_NB = [f for f in S30[\"FEATS\"] if f != \"dow\"]\n",
+        "\n",
+        "imp = SimpleImputer(strategy=\"median\").fit(S30[\"train\"][FEATS_NB])      # médiane du train\n",
+        "X_train, y_train = imp.transform(S30[\"train\"][FEATS_NB]), S30[\"train\"][\"y\"].to_numpy()\n",
+        "X_val,   y_val   = imp.transform(S30[\"val\"][FEATS_NB]),   S30[\"val\"][\"y\"].to_numpy()\n",
+        "\n",
+        "bayes = BayesNaifGaussien().fit(X_train, y_train)\n",
+        "\n",
+        "print(\"Formes :\", bayes.mu_.shape, bayes.sigma_.shape)\n",
+        "print(\"Proportions de classes (pi_) :\", bayes.pi_.round(4))\n",
+        "pd.DataFrame({\"mu y=0\": bayes.mu_[0], \"mu y=1\": bayes.mu_[1],\n",
+        "              \"sigma y=0\": bayes.sigma_[0], \"sigma y=1\": bayes.sigma_[1]},\n",
+        "             index=FEATS_NB).round(2)"
+      ],
+      "id": "3d3b9482",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "***Vérification de la formule à la main***"
+      ],
+      "id": "63328db2"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| code-fold: true\n",
+        "x = X_val[:1]\n",
+        "f1 = np.exp(bayes._log_densite(x, 1))[0]\n",
+        "f0 = np.exp(bayes._log_densite(x, 0))[0]\n",
+        "pi1, pi0 = bayes.pi_[1], bayes.pi_[0]\n",
+        "print(\"formule à la main :\", pi1 * f1 / (pi1 * f1 + pi0 * f0))\n",
+        "print(\"predict_proba     :\", bayes.predict_proba(x)[0, 1])"
+      ],
+      "id": "e53d5470",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "***Erreurs( apprentissage, validation, val sklearn)***"
+      ],
+      "id": "f921f970"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| code-fold: true\n",
+        "erreur_apprentissage = np.mean(bayes.predict(X_train) != y_train)\n",
+        "erreur_val           = np.mean(bayes.predict(X_val) != y_val)\n",
+        "\n",
+        "print(f\"Erreur d'apprentissage : {erreur_apprentissage:.3f}\")\n",
+        "print(f\"Erreur de validation   : {erreur_val:.3f}\")\n",
+        "\n",
+        "# Vérification contre scikit-learn (doit être très proche)\n",
+        "sk = GaussianNB().fit(X_train, y_train)\n",
+        "print(\"Erreur val sklearn :\", round(np.mean(sk.predict(X_val) != y_val), 3),\n",
+        "      \"| ma classe :\", round(erreur_val, 3))"
+      ],
+      "id": "0d732756",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# K-NN"
+      ],
+      "id": "4850711f"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| eval: false\n",
+        "#| code-fold: true\n",
+        "#| code-summary: \"Code du k-NN\"\n",
+        "def _knn(k):\n",
+        "    return make_pipeline(_imp(), StandardScaler(), KNeighborsClassifier(n_neighbors=k, n_jobs=-1))"
+      ],
+      "id": "4f6bd532",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Le modèle ne suppose aucune forme pour la loi de $Y$ sachant $X$. Pour une ligne $x$, il cherche les $k$ lignes d'apprentissage les plus proches et estime la probabilité par leur proportion de positifs :\n",
+        "\n",
+        "$$\n",
+        "\\hat p(x) = \\frac{1}{k}\\sum_{i \\in \\mathcal N_k(x)} y_i,\n",
+        "$$\n",
+        "\n",
+        "où $\\mathcal N_k(x)$ désigne l'ensemble des $k$ plus proches voisins de $x$ dans le jeu d'apprentissage, pour la distance euclidienne :\n",
+        "\n",
+        "$$\n",
+        "d(x, x') = \\Big(\\sum_{j} (x_j - x'_j)^2\\Big)^{1/2}.\n",
+        "$$\n",
+        "\n",
+        "- Les variables sont **standardisées** (moyenne et écart-type calculés sur le jeu d'apprentissage uniquement) : sinon les variables de grande échelle, comme `N`, domineraient la distance.\n",
+        "- Le nombre de voisins $k$ est un hyperparamètre : un $k$ petit donne un modèle très flexible (variance élevée), un $k$ grand donne un modèle plus lisse (biais élevé). Il est choisi sur la **validation** en maximisant l'AP.\n",
+        "- Le modèle n'apprend rien : il mémorise l'apprentissage. Deux lignes voisines dans le temps étant presque identiques, il est particulièrement sensible à une évaluation mal construite ; le découpage chronologique évite ce biais.\n",
+        "- La distance souffre de la dimension (ici une vingtaine de variables) et de variables redondantes (les retards successifs de `N`).\n",
+        "\n",
+        "**Poids du K-NN pondéré**"
+      ],
+      "id": "59b2b091"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| eval: false\n",
+        "#| code-fold: true\n",
+        "#| code-summary: \"Code du k-NN\"\n",
+        "#| \n",
+        "class FeatureWeighter(TransformerMixin, BaseEstimator):\n",
+        "    \"\"\"Multiplie les colonnes (déjà standardisées) par des poids fixes : distance euclidienne pondérée pour le k-NN.\"\"\"\n",
+        "\n",
+        "    def __init__(self, weights=None):\n",
+        "        self.weights = weights\n",
+        "\n",
+        "    def fit(self, X, y=None):\n",
+        "        return self\n",
+        "\n",
+        "    def transform(self, X):\n",
+        "        return np.asarray(X, dtype=float) * np.asarray(self.weights, dtype=float)\n",
+        "\n",
+        "\n",
+        "def _knn_pondere(k, weights):\n",
+        "    return make_pipeline(_imp(), StandardScaler(), FeatureWeighter(tuple(weights)),\n",
+        "                         KNeighborsClassifier(n_neighbors=k, n_jobs=-1))\n",
+        "\n",
+        "\n",
+        "def knn_weights(train, feats, h=30, seed=0, n_repeats=3):\n",
+        "    \"\"\"Poids des variables pour le k-NN pondéré, appris DANS LE TRAIN seulement.\n",
+        "    La dernière semaine du train est mise de côté ; une forêt est ajustée sur le reste (avec un embargo de h minutes, pour qu'aucune étiquette de la forêt ne recouvre la semaine mise de côté) ; le poids d'une variable est son importance par permutation (baisse de l'AP quand on la mélange) sur la semaine mise de côté. Poids négatifs ramenés à 0, puis normalisés pour que le poids moyen soit 1. Renvoie une Series indexée par variable.\"\"\"\n",
+        "    \n",
+        "    cut = train[\"t\"].max() - pd.Timedelta(days=7)\n",
+        "    fit = train[train[\"t\"] < cut - pd.Timedelta(minutes=h)]\n",
+        "    hold = train[train[\"t\"] >= cut]\n",
+        "    m = foret(seed).fit(fit[feats], fit[\"y\"])\n",
+        "    imp = permutation_importance(m, hold[feats], hold[\"y\"], scoring=\"average_precision\",\n",
+        "                                 n_repeats=n_repeats, random_state=seed, n_jobs=-1)\n",
+        "    w = pd.Series(np.clip(imp.importances_mean, 0, None), index=feats)\n",
+        "    if w.sum() == 0:\n",
+        "        w[:] = 1.0\n",
+        "    return w / w.sum() * len(feats)"
+      ],
+      "id": "9ba98360",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Le k-NN usuel donne le même poids à toutes les variables, ce qui bruite la distance. Le k-NN pondéré multiplie chaque variable standardisée par un poids appris **dans le train seul** : la dernière semaine du train est mise de côté, une forêt est ajustée sur le reste, et le poids d'une variable est son importance par permutation (baisse de l'AP quand on la mélange) sur cette semaine. Les poids sont normalisés (poids moyen = 1) ; $k$ est celui du k-NN usuel."
+      ],
+      "id": "9bb604b1"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "poids = pd.DataFrame({f\"{h} min\": R[h][\"selection\"][\"poids_knn\"] for h in HORIZONS})\n",
+        "poids.sort_values(\"30 min\", ascending=False).round(2)"
+      ],
+      "id": "82d1dba2",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Arbre de décision\n",
+        "\n",
+        "<!-- Arbre de décision -->"
+      ],
+      "id": "f9801765"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| eval: false\n",
+        "#| code-fold: true\n",
+        "#| code-summary: \"Code de l'arbre\"\n",
+        "def _arbre(depth):\n",
+        "    return make_pipeline(_imp(), DecisionTreeClassifier(max_depth=depth, min_samples_leaf=50, random_state=0))\n",
+        "\n",
+        "\n",
+        "def tune(make, grille, train, val, feats):\n",
+        "    \"\"\"Hyperparamètre qui maximise l'AP sur la validation. Renvoie (meilleur, scores, modèle ajusté).\"\"\"\n",
+        "    \n",
+        "    scores, fitted = {}, {}\n",
+        "    for v in grille:\n",
+        "        m = make(v).fit(train[feats], train[\"y\"])\n",
+        "        scores[v] = average_precision_score(val[\"y\"], m.predict_proba(val[feats])[:, 1])\n",
+        "        fitted[v] = m\n",
+        "    best = max(scores, key=scores.get)\n",
+        "    return best, scores, fitted[best]"
+      ],
+      "id": "f403bea9",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Un arbre partitionne l'espace des variables par une suite de questions du type « $x_j \\le c$ ? », puis prédit dans chaque feuille la proportion de positifs de l'apprentissage. À chaque nœud, le couple $(j, c)$ retenu maximise la baisse d'impureté de Gini :\n",
+        "\n",
+        "$$\n",
+        "\\Delta G = G(\\text{parent}) - \\frac{n_G}{n}\\,G(\\text{gauche}) - \\frac{n_D}{n}\\,G(\\text{droite}),\n",
+        "\\qquad Gini = 2p(1-p),\n",
+        "$$\n",
+        "\n",
+        "où $p$ est la proportion de positifs du nœud.\n",
+        "\n",
+        "- Un arbre profond sépare parfaitement l'apprentissage mais généralise mal (variance élevée) ; un arbre peu profond est stable mais trop simple.\n",
+        "- La complexité est contrôlée par la profondeur maximale (choisie sur la validation parmi quelques valeurs, en maximisant l'AP) et par une taille minimale de feuille (50 lignes).\n",
+        "- Aucune standardisation n'est nécessaire, et l'arbre capte des interactions (par exemple « peu de vélos **et** en baisse **et** heure de pointe »).\n",
+        "- Son avantage est l'interprétabilité : le chemin de la racine à une feuille est une règle lisible.\n",
+        "\n",
+        "# Forêt aléatoire\n",
+        "\n",
+        "<!-- Forêt aléatoire -->"
+      ],
+      "id": "204cb7f5"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| eval: false\n",
+        "#| code-fold: true\n",
+        "#| code-summary: \"Code de la forêt\"\n",
+        "def foret(seed=0):\n",
+        "    return make_pipeline(_imp(), RandomForestClassifier(n_estimators=200,\n",
+        "                    min_samples_leaf=20,n_jobs=-1, random_state=seed))"
+      ],
+      "id": "004d0b2f",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Une forêt moyenne $B$ arbres, chacun ajusté sur un échantillon bootstrap des lignes et, à chaque nœud, sur un sous-ensemble aléatoire de variables ($\\sqrt{d}$ par défaut) :\n",
+        "\n",
+        "$$\n",
+        "\\hat p(x) = \\frac{1}{B}\\sum_{b=1}^{B} \\hat p_b(x).\n",
+        "$$\n",
+        "\n",
+        "Si chaque arbre a une variance $\\sigma^2$ et que deux arbres ont une corrélation $\\rho$, la variance de la moyenne vaut :\n",
+        "\n",
+        "$$\n",
+        "\\mathrm{Var}\\big(\\hat p(x)\\big) = \\rho\\,\\sigma^2 + \\frac{1-\\rho}{B}\\,\\sigma^2 .\n",
+        "$$\n",
+        "\n",
+        "- Augmenter $B$ ne supprime que le second terme ; le tirage aléatoire des variables sert à diminuer $\\rho$, donc le premier terme.\n",
+        "- Ici $B = 200$ arbres, avec au moins 20 lignes par feuille.\n",
+        "- La forêt réduit la variance d'un arbre profond sans augmenter son biais, et reste peu sensible au réglage.\n",
+        "- Les proportions moyennées ne sont pas des probabilités calibrées. Le seuil est donc choisi sur la validation, pas fixé à $1/2$.\n",
+        "\n",
+        "# Gradient boosting\n",
+        "\n",
+        "<!-- Gradient boosting -->"
+      ],
+      "id": "af96bb3c"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| eval: false\n",
+        "#| code-fold: true\n",
+        "#| code-summary: \"Code du boosting\"\n",
+        "def boosting(seed=0):\n",
+        "    # HistGradientBoosting gère les NaN nativement\n",
+        "    return HistGradientBoostingClassifier(max_iter=300, learning_rate=0.1,\n",
+        "                                          early_stopping=False, random_state=seed)"
+      ],
+      "id": "38f3cbfc",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Le boosting construit un modèle additif d'arbres peu profonds, ajoutés **l'un après l'autre** :\n",
+        "\n",
+        "$$\n",
+        "F_m(x) = F_{m-1}(x) + \\nu\\, f_m(x), \\qquad \\hat p(x) = \\frac{1}{1+e^{-F_M(x)}},\n",
+        "$$\n",
+        "\n",
+        "où $\\nu$ est le taux d'apprentissage et $f_m$ un arbre. Le modèle minimise la log-vraisemblance négative ; pour cette perte, le gradient négatif au point $i$ vaut :\n",
+        "\n",
+        "$$\n",
+        "y_i - \\hat p_m(x_i),\n",
+        "$$\n",
+        "\n",
+        "c'est-à-dire que chaque nouvel arbre $f_m$ est ajusté sur les **résidus de probabilité** du modèle courant. (scikit-learn utilise aussi la hessienne de la perte, ce qui ne change pas l'idée.)\n",
+        "\n",
+        "- Contrairement à la forêt, les arbres ne sont pas indépendants : chacun corrige les erreurs des précédents, ce qui réduit surtout le **biais**.\n",
+        "- Ici : `HistGradientBoostingClassifier`, 300 itérations, $\\nu = 0{,}1$, sans arrêt anticipé (l'arrêt anticipé de scikit-learn tire au hasard une partie des lignes d'apprentissage, ce qui n'a pas de sens pour des données temporelles).\n",
+        "- Les variables sont regroupées en classes avant de construire les arbres, ce qui rend l'ajustement rapide, et les valeurs manquantes sont gérées nativement.\n",
+        "- C'est en général la famille la plus performante sur des données tabulaires ; un trop grand nombre d'itérations peut sur-ajuster l'apprentissage.\n",
+        "\n",
+        "# Choix du seuil\n",
+        "\n",
+        "Chaque modèle fournit une probabilité $\\hat p(x)$ ; la décision est $\\hat y = \\mathbf 1\\{\\hat p(x) > \\tau\\}$. Le seuil $\\tau$ de chaque modèle est choisi sur la **validation** par la même règle pour tous, puis figé avant la semaine de test.\n",
+        "\n",
+        "# Comparaison des modèles sur la validation\n",
+        "\n",
+        "Pour chaque horizon, tous les modèles sont ajustés sur le train. Le réglage de $k$ (k-NN, repris pour le k-NN pondéré) et de la profondeur (arbre) se fait sur la validation, par la précision moyenne (AP). Le seuil de chaque modèle est choisi sur la validation, par la même règle pour tous. Le test n'est pas utilisé ici.\n"
+      ],
+      "id": "fe81e3d5"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| echo: false\n",
+        "#| out-width: 70%\n",
+        "for h in HORIZONS:\n",
+        "    plot_validation_summary(R[h], h)"
+      ],
+      "id": "c4e93cd6",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "<details>\n",
+        "<summary>Voir les tableaux détaillés de validation</summary>"
+      ],
+      "id": "c5247232"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| echo: false\n",
+        "for h in HORIZONS:\n",
+        "    sel = R[h][\"selection\"]\n",
+        "    print(f\"horizon {h} min | k retenu : {sel['k']} | profondeur retenue : {sel['profondeur']} \"\n",
+        "          f\"| modèle retenu (AP validation) : {R[h]['chosen']}\")\n",
+        "    print(\"seuils :\", {k: round(v, 2) for k, v in R[h][\"taus\"].items()})\n",
+        "    display(R[h][\"val_table\"].round(3).T)"
+      ],
+      "id": "e1801ed4",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "</details>\n",
+        "\n",
+        "::: {.callout-note collapse=\"true\" title=\"Lexique des indicateurs\"}\n",
+        "\n",
+        "Une ligne est **positive** ($Y=1$) quand la station a moins de deux vélos à $t+h$. Le modèle prédit « pénurie » quand sa probabilité $\\hat p$ dépasse le seuil $\\tau$.\n",
+        "\n",
+        "| Indicateur | Définition | Lecture |\n",
+        "|---|---|---|\n",
+        "| **TP** (vrais positifs) | pénuries annoncées et réelles | à maximiser |\n",
+        "| **FP** (faux positifs) | pénuries annoncées, mais qui n'ont pas lieu (fausses alarmes) | à minimiser |\n",
+        "| **FN** (faux négatifs) | pénuries réelles non annoncées | à minimiser |\n",
+        "| **TN** (vrais négatifs) | pas de pénurie annoncée, et il n'y en a pas | |\n",
+        "| **Précision** | $\\dfrac{TP}{TP+FP}$ | parmi les alertes, part de vraies pénuries |\n",
+        "| **Rappel** | $\\dfrac{TP}{TP+FN}$ | parmi les pénuries réelles, part détectée |\n",
+        "| **F1** | $\\dfrac{2\\,TP}{2\\,TP+FP+FN}$ | moyenne harmonique précision et rappel |\n",
+        "| **F2** | $\\dfrac{5\\,P\\,R}{4\\,P+R}$ | comme F1, mais le rappel compte deux fois plus |\n",
+        "| **AP** | aire sous la courbe précision-rappel | qualité du classement, indépendante de $\\tau$ |\n",
+        "| **AP/$\\pi$** | AP divisée par la fréquence des pénuries $\\pi$ | 1 pour un classement au hasard |\n",
+        "| **Brier** | $\\frac1n\\sum(\\hat p_i-y_i)^2$ | erreur des probabilités (bas = bon) |\n",
+        "| **logloss** | $-\\frac1n\\sum\\big[y_i\\ln\\hat p_i+(1-y_i)\\ln(1-\\hat p_i)\\big]$ | pénalise les probabilités sûres et fausses (bas = bon) |\n",
+        "| **cost** | $\\dfrac{1\\times FP+5\\times FN}{n}$ | coût moyen par ligne ; manquer une pénurie coûte 5 fois une fausse alarme |\n",
+        "\n",
+        ":::\n"
+      ],
+      "id": "7f05b931"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| echo: false\n",
+        "rows = []\n",
+        "for h in HORIZONS:\n",
+        "    vt, chosen = R[h][\"val_table\"], R[h][\"chosen\"]\n",
+        "    rows.append({\n",
+        "        \"horizon\": f\"{h} min\",\n",
+        "        \"modèle choisi\": chosen,\n",
+        "        \"AP modèle / persistance\": f\"{vt.loc[chosen, 'AP']:.3f} / {vt.loc['persistance', 'AP']:.3f}\",\n",
+        "        \"F1 modèle / persistance\": f\"{vt.loc[chosen, 'F1']:.3f} / {vt.loc['persistance', 'F1']:.3f}\",\n",
+        "    })\n",
+        "pd.DataFrame(rows).set_index(\"horizon\")"
+      ],
+      "id": "cc3c30e1",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "On choisit donc le modèle de forêt aléatoire pour l'horizon de 30 min et le modèle de gradient boosting pour l'horizon de 60 min.\n",
+        "\n",
+        "\n",
+        "## Courbes de validation\n",
+        "\n",
+        "Deux figures résument le choix des seuils et la qualité des scores, pour les deux horizons. Les calculs n'utilisent que la validation."
+      ],
+      "id": "27637f9b"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| echo: false\n",
+        "NAMES = list(R[30][\"models\"])\n",
+        "COLORS = dict(zip(NAMES, plt.cm.tab10.colors))\n",
+        "SC_VAL = {h: evaluate_models(R[h], R[h][\"val\"], scores=R[h][\"p_val\"])[1] for h in HORIZONS} \n",
+        "PERS_VAL = {h: (R[h][\"val\"][\"N\"].to_numpy() < 2).astype(int) for h in HORIZONS}"
+      ],
+      "id": "5fea3833",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "**Précision-rappel** "
+      ],
+      "id": "54c15a69"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| code-fold: true\n",
+        "fig, axes = plt.subplots(1, len(HORIZONS), figsize=(9, 4), sharey=True)\n",
+        "for ax, h in zip(axes, HORIZONS):\n",
+        "    res, sc = R[h], SC_VAL[h]\n",
+        "    yv = res[\"val\"][\"y\"].to_numpy()\n",
+        "    r_p, p_p = recall_score(yv, PERS_VAL[h]), precision_score(yv, PERS_VAL[h])\n",
+        "    for n in res[\"models\"]:\n",
+        "        pr, rc, _ = precision_recall_curve(yv, sc[n])\n",
+        "        ax.plot(rc, pr, color=COLORS[n], label=n)\n",
+        "        pred = (sc[n] > res[\"taus\"][n]).astype(int)\n",
+        "        ax.scatter(recall_score(yv, pred), precision_score(yv, pred), color=COLORS[n], edgecolor=\"k\", zorder=3)\n",
+        "    ax.scatter(r_p, p_p, marker=\"*\", s=250, color=\"k\", zorder=4, label=\"persistance (règle)\")\n",
+        "    ax.axvline(r_p, color=\"gray\", ls=\":\", lw=1)\n",
+        "    ax.set(title=f\"Horizon {h} min\", xlabel=\"Rappel\", xlim=(0, 1), ylim=(0, 1))\n",
+        "axes[0].set_ylabel(\"Précision\")\n",
+        "axes[-1].legend(fontsize=8, loc=\"lower left\")\n",
+        "fig.tight_layout()\n",
+        "plt.show()"
+      ],
+      "id": "a889ff12",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Chaque point marque le seuil retenu ; l'étoile est la règle de persistance. Un modèle fait mieux que la persistance au même rappel si sa courbe passe au-dessus de l'étoile.\n",
+        "\n",
+        "::: {.callout-tip collapse=\"true\"}\n",
+        "## Lecture de la figure\n",
+        "\n",
+        "Quatre modèles (arbre, k-NN pondéré, forêt, boosting) ont des courbes presque superposées, nettement au-dessus du Bayes naïf et du k-NN simple.\n",
+        "\n",
+        "- La pondération des variables améliore nettement le k-NN ; le Bayes naïf pâtit probablement de l'hypothèse d'indépendance, peu compatible avec des retards fortement corrélés.\n",
+        "- À 30 min, l'étoile de la persistance est très proche des meilleures courbes : à rappel égal, le gain de précision est faible.\n",
+        "- À 60 min, l'étoile s'en éloigne davantage, ce qui est cohérent avec la dégradation de la persistance quand l'horizon augmente.\n",
+        "- Aux seuils retenus, les meilleurs modèles gagnent un peu en rappel sans gain net de précision ; le Bayes naïf et le k-NN simple produisent nettement plus de fausses alarmes.\n",
+        "- Les écarts entre les quatre meilleurs modèles sont faibles et les seuils sont choisis sur la validation : la conclusion repose sur le jeu de test.\n",
+        ":::\n",
+        "\n",
+        "**F1 selon le seuil** "
+      ],
+      "id": "a2b1cae5"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| code-fold: true\n",
+        "fig, axes = plt.subplots(1, len(HORIZONS), figsize=(9, 4), sharey=True)\n",
+        "for ax, h in zip(axes, HORIZONS):\n",
+        "    res, sc = R[h], SC_VAL[h]\n",
+        "    yv = res[\"val\"][\"y\"].to_numpy()\n",
+        "    for n in res[\"models\"]:\n",
+        "        pr, rc, th = precision_recall_curve(yv, sc[n])\n",
+        "        f1 = 2 * pr * rc / (pr + rc + 1e-12)\n",
+        "        ax.plot(th, f1[:-1], color=COLORS[n], label=n)\n",
+        "        ax.plot(res[\"taus\"][n], f1_score(yv, sc[n] > res[\"taus\"][n]), \"o\", color=COLORS[n], markeredgecolor=\"k\")\n",
+        "    ax.axhline(f1_score(yv, PERS_VAL[h]), color=\"k\", ls=\"--\", label=\"persistance\")\n",
+        "    ax.set(title=f\"Horizon {h} min\", xlabel=\"Seuil τ\", ylim=(0, 0.9))\n",
+        "axes[0].set_ylabel(\"F1 (validation)\")\n",
+        "axes[-1].legend(fontsize=8, loc=\"lower center\")\n",
+        "fig.tight_layout()\n",
+        "plt.show()"
+      ],
+      "id": "5505e988",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Le point est le seuil choisi (F1 maximal sur la validation) ; la ligne pointillée est le F1 de la persistance. La ligne pointillée horizontale est le F1 de la persistance : une valeur unique, car cette règle n'a pas de seuil à faire varier.\n",
+        "\n",
+        "La forme en « colline » des courbes s'explique ainsi :\n",
+        "\n",
+        "- **Seuil τ bas (proche de 0)** : le modèle alerte presque toutes les lignes ; le rappel est élevé mais la précision très faible, donc le F1 est bas.\n",
+        "- **Seuil τ élevé (proche de 1)** : le modèle n'alerte que s'il est très sûr ; la précision est élevée mais le rappel faible. À τ = 1, aucune ligne ne dépasse le seuil, il n'y a plus aucune alerte : le rappel est nul et le F1 tombe à 0 (la chute à droite des courbes).\n",
+        "- **Entre les deux**, le F1 passe par un maximum : c'est le seuil retenu.\n",
+        "\n",
+        "::: {.callout-tip collapse=\"true\"}\n",
+        "## Lecture de la figure\n",
+        "\n",
+        "- Les quatre meilleurs modèles (arbre, k-NN pondéré, forêt, boosting) ont des courbes presque superposées, avec un maximum large autour de τ ≈ 0,3 (F1 ≈ 0,75 à 30 min, ≈ 0,69 à 60 min) : le choix du seuil est peu sensible.\n",
+        "- Le gain de F1 sur la persistance est faible à 30 min (≈ +0,01) et un peu plus net à 60 min (≈ +0,03), cohérent avec une persistance qui se dégrade quand l'horizon augmente.\n",
+        "- Le k-NN simple reste sous la persistance quel que soit le seuil ; la pondération des variables le ramène au niveau des meilleurs modèles.\n",
+        "- Le Bayes naïf a une courbe basse et presque plate ; son seuil retenu est très élevé (τ ≈ 0,95), signe de scores extrêmes, et son maximum est fragile car il est proche de la chute du F1.\n",
+        "- Les écarts entre les meilleurs modèles sont faibles et les seuils sont choisis sur la validation : la conclusion repose sur le jeu de test.\n",
+        ":::\n",
+        "\n",
+        "\n",
+        "## Comparaison au même rappel que la persistance"
+      ],
+      "id": "4677f340"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| code-fold: true\n",
+        "for h in HORIZONS:\n",
+        "    res = R[h]\n",
+        "    y_val = res[\"val\"][\"y\"].to_numpy()\n",
+        "    sc = SC_VAL[h]\n",
+        "\n",
+        "    r_pers = recall_score(y_val, PERS_VAL[h])\n",
+        "    p_pers = precision_score(y_val, PERS_VAL[h])\n",
+        "    print(f\"horizon {h} min | persistance : précision {p_pers:.3f} à rappel {r_pers:.3f}\")\n",
+        "    for nom in res[\"models\"]:\n",
+        "        print(f\"  {nom:12s} : précision {precision_at_recall(y_val, sc[nom], r_pers):.3f} au même rappel\")\n",
+        "    print()"
+      ],
+      "id": "149bb60b",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "La persistance n'a pas de seuil à régler : c'est une règle fixe, qui n'offre qu'un seul point de\n",
+        "fonctionnement (précision et rappel). Pour la comparer équitablement aux modèles, on règle le seuil $\\tau$\n",
+        "de chaque modèle de façon à atteindre le même rappel que la persistance (0,735 à 30 min, 0,665 à 60 min),\n",
+        "puis on compare les précisions : à nombre égal de pénuries détectées, le modèle qui déclenche le moins de\n",
+        "fausses alarmes est le meilleur. Cette comparaison est faite sur la validation.\n",
+        "\n",
+        "::: {.callout-tip collapse=\"true\"}\n",
+        "## Lecture de les résultats\n",
+        "- **Forêt et boosting sont les meilleurs.** Ils dépassent la persistance de 1,6 à 1,8 point à 30 min\n",
+        "  (0,750 et 0,752 contre 0,734) et d'environ 4 points à 60 min (0,702 et 0,704 contre 0,664). À nombre\n",
+        "  égal de pénuries détectées, ils déclenchent donc moins de fausses alarmes. L'écart se creuse quand\n",
+        "  l'horizon s'allonge, car la persistance se dégrade plus vite.\n",
+        "- **L'arbre et le k-NN pondéré sont proches de la persistance** à 30 min (0,737 et 0,742) et la\n",
+        "  dépassent modérément à 60 min (0,675 et 0,688).\n",
+        "- **Le Bayes naïf et le k-NN usuel sont nettement en dessous** de la persistance (0,555 et 0,570 à\n",
+        "  30 min). Leur rappel élevé au seuil retenu s'obtient au prix de nombreuses fausses alarmes. Le gain du\n",
+        "  k-NN pondéré sur le k-NN usuel (0,742 contre 0,570) montre l'intérêt de pondérer les variables.\n",
+        "- **L'avantage des modèles reste modéré** : quelques points de précision, ce qui est cohérent avec le\n",
+        "  gain limité en F1 observé sur la semaine de test (Partie 4).\n",
+        ":::\n",
+        "  \n",
+        "\n",
+        "::: {.callout-tip collapse=\"true\"}\n",
+        "## Bonus : lecture des probabilités prédites\n",
+        "\n",
+        "Ces figures (validation seulement) montrent ce que les scores signifient concrètement : la forêt aléatoire et le boosting sont comparés à la fréquence réellement observée. Le seuil retenu pour le boosting est tracé en pointillés."
+      ],
+      "id": "ccd14ddb"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| echo: false\n",
+        "SID = 2102      # station affichée dans la série temporelle (une station quelconque si elle n'existe pas)\n",
+        "\n",
+        "def table_val(h):\n",
+        "    t = R[h][\"val\"][[\"station_code\", \"t\", \"N\", \"y\"]].copy()\n",
+        "    t[\"p_rf\"], t[\"p_hgb\"] = SC_VAL[h][\"foret\"], SC_VAL[h][\"boosting\"]\n",
+        "    t[\"heure\"] = t[\"t\"].dt.tz_convert(TZ).dt.hour\n",
+        "    return t\n",
+        "TMP = {h: table_val(h) for h in HORIZONS}\n",
+        "TAU_B = {h: R[h][\"taus\"][\"boosting\"] for h in HORIZONS}"
+      ],
+      "id": "35cb63cb",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "**Probabilité de pénurie selon le nombre de vélos actuel.**"
+      ],
+      "id": "2e313837"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| code-fold: true\n",
+        "fig, axes = plt.subplots(1, len(HORIZONS), figsize=(12, 4.5), sharey=True)\n",
+        "for ax, h in zip(axes, HORIZONS):\n",
+        "    c = TMP[h][TMP[h][\"N\"] <= 20].groupby(\"N\")[[\"y\", \"p_rf\", \"p_hgb\"]].mean()\n",
+        "    ax.plot(c.index, c[\"y\"], \"ko\", label=\"fréquence observée (y)\")\n",
+        "    ax.plot(c.index, c[\"p_rf\"], \"-\", label=\"forêt aléatoire\")\n",
+        "    ax.plot(c.index, c[\"p_hgb\"], \"-\", label=\"boosting\")\n",
+        "    ax.axhline(TAU_B[h], color=\"gray\", ls=\":\", label=f\"seuil τ (boosting) = {TAU_B[h]:.2f}\")\n",
+        "    ax.set(title=f\"Horizon {h} min\", xlabel=\"Nombre de vélos actuel N\")\n",
+        "axes[0].set_ylabel(\"p̂ moyen (probabilité de pénurie)\")\n",
+        "axes[-1].legend(fontsize=8)\n",
+        "fig.tight_layout()\n",
+        "plt.show()"
+      ],
+      "id": "90211524",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "**p̂ moyen du boosting selon l'heure et le nombre de vélos.**"
+      ],
+      "id": "73595845"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| code-fold: true\n",
+        "for h in HORIZONS:\n",
+        "    pv = TMP[h][TMP[h][\"N\"] <= 10].pivot_table(index=\"N\", columns=\"heure\", values=\"p_hgb\", aggfunc=\"mean\")\n",
+        "    fig, ax = plt.subplots(figsize=(9, 4))\n",
+        "    im = ax.imshow(pv.values, origin=\"lower\", aspect=\"auto\", cmap=\"viridis\", vmin=0, vmax=1)\n",
+        "    ax.set_xticks(range(len(pv.columns)))\n",
+        "    ax.set_xticklabels(pv.columns)\n",
+        "    ax.set_yticks(range(len(pv.index)))\n",
+        "    ax.set_yticklabels(pv.index.astype(int))\n",
+        "    ax.set(xlabel=\"Heure (Paris)\", ylabel=\"Nombre de vélos N\",\n",
+        "           title=f\"p̂ moyen (boosting) selon l'heure et le nombre de vélos, {h} min\")\n",
+        "    fig.colorbar(im, label=\"p̂\")\n",
+        "    plt.show()"
+      ],
+      "id": "6ab6200c",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "**Exemple d'une station sur trois jours.** La zone rouge marque les instants où la pénurie s'est réellement produite ($Y=1$)."
+      ],
+      "id": "2861616b"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| code-fold: true\n",
+        "for h in HORIZONS:\n",
+        "    tmp = TMP[h]\n",
+        "    sid = SID if SID in set(tmp[\"station_code\"]) else tmp.groupby(\"station_code\")[\"y\"].sum().idxmax()\n",
+        "    w = tmp[tmp[\"station_code\"] == sid].copy()\n",
+        "    w[\"tl\"] = w[\"t\"].dt.tz_convert(TZ)\n",
+        "    debut = pd.Timestamp(\"2026-09-26\", tz=TZ)\n",
+        "    sel = w[(w[\"tl\"] >= debut) & (w[\"tl\"] < debut + pd.Timedelta(days=3))]\n",
+        "    w = sel if len(sel) else w.iloc[:288]\n",
+        "\n",
+        "    fig, ax = plt.subplots(figsize=(11, 4))\n",
+        "    ax.plot(w[\"tl\"], w[\"p_hgb\"], color=\"C1\", label=\"p̂ (boosting)\")\n",
+        "    ax.fill_between(w[\"tl\"], 0, 1, where=(w[\"y\"] == 1).to_numpy(), color=\"red\", alpha=0.15,\n",
+        "                    step=\"mid\", label=\"pénurie réelle (y = 1)\")\n",
+        "    ax.axhline(TAU_B[h], color=\"gray\", ls=\":\")\n",
+        "    ax.set(ylim=(0, 1), ylabel=\"p̂\", title=f\"Station {sid} : probabilité de pénurie à {h} min\")\n",
+        "    ax2 = ax.twinx()\n",
+        "    ax2.plot(w[\"tl\"], w[\"N\"], color=\"C0\", alpha=0.5, label=\"N (nombre de vélos)\")\n",
+        "    ax2.set_ylabel(\"N\")\n",
+        "    ax.legend(loc=\"upper left\")\n",
+        "    ax2.legend(loc=\"upper right\")\n",
+        "    plt.show()"
+      ],
+      "id": "16f0c5f4",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "**Distribution de p̂ selon l'étiquette réelle.**"
+      ],
+      "id": "f5486434"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| code-fold: true\n",
+        "fig, axes = plt.subplots(1, len(HORIZONS), figsize=(12, 4), sharey=True)\n",
+        "bins = np.linspace(0, 1, 51)\n",
+        "for ax, h in zip(axes, HORIZONS):\n",
+        "    tmp = TMP[h]\n",
+        "    ax.hist(tmp.loc[tmp[\"y\"] == 0, \"p_hgb\"], bins=bins, alpha=0.6, label=\"y = 0\")\n",
+        "    ax.hist(tmp.loc[tmp[\"y\"] == 1, \"p_hgb\"], bins=bins, alpha=0.6, label=\"y = 1\")\n",
+        "    ax.axvline(TAU_B[h], color=\"k\", ls=\":\", label=f\"τ = {TAU_B[h]:.2f}\")\n",
+        "    ax.set(yscale=\"log\", xlabel=\"p̂ (boosting)\", title=f\"Horizon {h} min\")\n",
+        "axes[0].set_ylabel(\"nombre de lignes (échelle log)\")\n",
+        "axes[-1].legend()\n",
+        "fig.tight_layout()\n",
+        "plt.show()"
+      ],
+      "id": "b2205447",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        ":::"
+      ],
+      "id": "3487096f"
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "projet-velib",
+      "language": "python",
+      "display_name": "projet-velib",
+      "path": "/Users/nguyenduchoangviet/Library/Jupyter/kernels/projet-velib"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}
