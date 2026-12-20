@@ -1,7 +1,7 @@
 ---
 title: "Projet Velib Supervised Learning"
 author: "NGUYEN Duc Hoang Viet & Sun Zhenxuan"
-date: "2026-10-27"
+date: "2026-12-20"
 date-format: "DD/MM/YYYY"
 lang: fr
 language:
